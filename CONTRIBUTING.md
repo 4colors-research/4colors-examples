@@ -36,7 +36,7 @@ Every example belongs to one or more products, named by their slug in [`products
 | a step-by-step walk-through | `tutorials/<product>/<name>/`, where `<name>` is the slug without `<product>-` (slug `qubo-maxcut` → `tutorials/qubo/maxcut/`) |
 | a walk-through that needs several products equally | `tutorials/joint/<slug>/` |
 | a notebook | in the folder of the tutorial or post it belongs to; tie each code cell to a script region (see below) |
-| code for a published post | `posts/<yyyy-mm>-<slug>/` (maintainers, see below) |
+| code for a published post | `posts/<slug>/`, where `<slug>` is the post's URL slug (maintainers, see below) |
 | a starter for an ecosystem | `templates/<ecosystem>/` |
 
 Each example folder has an `example.json`:
@@ -90,7 +90,7 @@ Your commits show your GitHub identity, as on any public repository.
 Post code is developed internally and exported with:
 
 ```bash
-python tools/export_post.py <internal post dir> --slug <slug> --month <yyyy-mm> --products qubo \
+python tools/export_post.py <internal post dir> --slug <slug> --products qubo \
     --title "..." --summary "..." --domains finance --level beginner --post-url <published post URL> \
     --denylist <organization denylist kept outside this repository>
 ```

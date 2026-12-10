@@ -1,0 +1,22 @@
+{
+  "kind": "post",
+  "slug": "qubo-linear-constraints",
+  "title": "When linear constraints should remain linear",
+  "summary": "Keep capacity, cardinality and balance rules as exact rows instead of squared penalties, and avoid extra variables, couplings and weights.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/qubo-linear-constraints/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python knapsack_row.py",
+    "python knapsack_penalty.py",
+    "python portfolio_cardinality.py",
+    "python balanced_partition.py",
+    "python aircraft_loading.py"
+  ],
+  "billed_s_max": 10
+}

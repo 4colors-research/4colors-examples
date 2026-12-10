@@ -1,0 +1,16 @@
+{
+  "kind": "post",
+  "slug": "qubo-mimo-detection",
+  "title": "MIMO detection as a QUBO: from QuAMax to a classical solver, measured in milliseconds",
+  "summary": "",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": null,
+  "requires": "fourcolors[optimizer]>=1.0.0",
+  "tests": true,
+  "code_only": true,
+  "exported_utc": "2026-11-24T18:59:13Z"
+}

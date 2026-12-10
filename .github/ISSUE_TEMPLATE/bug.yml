@@ -9,7 +9,7 @@ body:
     id: example
     attributes:
       label: Example
-      description: Folder or file, e.g. posts/2026-11-qubo-puzzles/solve_puzzles.py
+      description: Folder or file, e.g. posts/qubo-puzzles/solve_puzzles.py
     validations:
       required: true
   - type: dropdown

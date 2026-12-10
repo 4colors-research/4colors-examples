@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "quantum-magnetic-lattice-circuits",
+  "title": "Reduce two-qubit depth in Hamiltonian simulation circuits",
+  "summary": "On IBM's large Hamiltonian-simulation circuits, our mean two-qubit depth was 551.4 to 602.6 at 8 s, against IBM's 656.6 at 8.5 s.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/quantum-magnetic-lattice-circuits/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python lattice_depth.py"
+  ],
+  "billed_s_max": 44
+}

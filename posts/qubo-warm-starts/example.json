@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "qubo-warm-starts",
+  "title": "When a previous solution helps a new optimization search",
+  "summary": "When a network-splitting problem changed, reusing its previous answer cut the median gap from 0.549% to 0.050% at a 1 s budget.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/qubo-warm-starts/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python rescore_warm_start.py",
+    "python rebalance_with_cost.py",
+    "python warm_vs_fresh_round.py"
+  ],
+  "billed_s_max": 5
+}

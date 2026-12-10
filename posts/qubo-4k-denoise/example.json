@@ -1,0 +1,16 @@
+{
+  "kind": "post",
+  "slug": "qubo-4k-denoise",
+  "title": "Denoise a 1440p image with one QUBO",
+  "summary": "",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": null,
+  "requires": "fourcolors[optimizer]>=1.0.0",
+  "tests": true,
+  "code_only": true,
+  "exported_utc": "2026-11-24T18:59:12Z"
+}

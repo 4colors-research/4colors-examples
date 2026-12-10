@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "published-qubo-showcases",
+  "title": "D-Wave's published knapsack benchmark compared with a classical QUBO solver",
+  "summary": "Our 1 s jobs reached the optimum on knapsack files up to 1,000 items; D-Wave’s published NL-Hybrid results were 0.76–2.00% short.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/published-qubo-showcases/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python run.py"
+  ],
+  "billed_s_max": 16
+}

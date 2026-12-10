@@ -1,0 +1,16 @@
+{
+  "kind": "post",
+  "slug": "domain-gr-2",
+  "title": "The neutral-atom problem at a million atoms: maximum independent set on unit-disk graphs",
+  "summary": "",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": null,
+  "requires": "fourcolors[optimizer]>=1.0.0",
+  "tests": true,
+  "code_only": true,
+  "exported_utc": "2026-11-24T18:59:10Z"
+}

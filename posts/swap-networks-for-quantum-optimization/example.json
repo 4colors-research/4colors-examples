@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "swap-networks-for-quantum-optimization",
+  "title": "Swap networks: plan the interaction order before routing",
+  "summary": "When many qubit pairs must meet on sparse hardware, choose the interaction order before routing, and compare full-graph and structured constructions fairly.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/swap-networks-for-quantum-optimization/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python restoring_swap_network.py",
+    "python reversed_swap_network.py",
+    "python dropped_edge_cost.py"
+  ],
+  "billed_s_max": 50
+}

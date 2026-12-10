@@ -73,3 +73,35 @@ def test_a_running_example_is_interrupted_at_its_limit(tmp_path):
     rc = live_check.run_one([sys.executable, "s.py"], tmp_path, None, so, so, 1)
     so.close()
     assert rc == "timeout" and "stopped" in (tmp_path / "o").read_text()
+
+
+def add_post(repo, run, billed=7):
+    d = repo / "posts" / "p"
+    d.mkdir(parents=True)
+    (d / "a.py").write_text("print('a')\n")
+    (d / "b.py").write_text("print('b')\n")
+    (d / "example.json").write_text(json.dumps({"kind": "post", "slug": "p", "products": ["qubo"],
+                                                "run": run, "billed_s_max": billed}))
+
+
+def test_posts_are_skipped_unless_asked_for(tmp_path, capsys):
+    repo = make(tmp_path)
+    add_post(repo, ["python a.py", "python b.py"])
+    assert live_check.main(["--products", "qubo", "--dry-run", "--repo", str(repo)]) == 0
+    assert "posts/p" not in capsys.readouterr().out
+    assert live_check.main(["--products", "qubo", "--posts", "--only", "posts/p", "--dry-run",
+                            "--repo", str(repo)]) == 0
+    out = capsys.readouterr().out
+    assert "posts/p: python a.py ; python b.py" in out and "quickstart/qubo" not in out
+    assert "1 example(s); at most 7 s" in out
+
+
+def test_a_post_runs_each_of_its_scripts(tmp_path, monkeypatch):
+    monkeypatch.setenv("FOURCOLORS_API_KEY", "k")
+    repo, out = make(tmp_path), tmp_path / "o"
+    add_post(repo, ["python a.py", "python b.py"])
+    assert live_check.main(["--products", "qubo", "--posts", "--only", "posts/p", "--out", str(out),
+                            "--repo", str(repo)]) == 0
+    rows = [json.loads(x) for x in (out / "results.jsonl").read_text().splitlines()]
+    assert [(r["command"], r["step"], r["exit"]) for r in rows] == [("python a.py", 0, 0), ("python b.py", 1, 0)]
+    assert (out / "p--a.out").read_text() == "a\n" and (out / "p--b.out").read_text() == "b\n"

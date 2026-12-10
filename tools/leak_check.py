@@ -135,7 +135,11 @@ def check_text(text: str, name: str, *, deny: Sequence[DenyTerm] = (), allow: se
     found: List[Finding] = []
     for lineno, line in enumerate(text.splitlines(), start=1):
         for rule, rx in rules:
-            for m in rx.finditer(line):
+            scope = line
+            if rule == "placeholder" and name.endswith(".py"):
+                # In Python a bracketed name is ordinary code (a one-item list); placeholders live in comments.
+                scope = line[line.index("#"):] if "#" in line else ""
+            for m in rx.finditer(scope):
                 tok = m.group(0)
                 if rule in ("commit-hash", "email") and tok in allow:
                     continue

@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "three-dimensional-spin-glasses",
+  "title": "More jobs or more seconds? Spending a search budget on a 3D spin glass",
+  "summary": "On an 8,000-spin glass, the spread across repeated jobs can outweigh the median gain from a longer search. Compare both on the same disorder sample.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/three-dimensional-spin-glasses/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python repeated_jobs.py",
+    "python million_spins.py"
+  ],
+  "billed_s_max": 38
+}

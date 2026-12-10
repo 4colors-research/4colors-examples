@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "inspecting-compiled-circuits",
+  "title": "Reading compiled quantum circuits gate by gate",
+  "summary": "Read the mapping, metrics and verification result before reading individual gates, because a correct compiled circuit can look very different from its input.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/inspecting-compiled-circuits/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python read_result.py",
+    "python parity_block.py",
+    "python parameterized_block.py"
+  ],
+  "billed_s_max": 3
+}

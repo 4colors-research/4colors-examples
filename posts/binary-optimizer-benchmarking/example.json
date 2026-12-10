@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "binary-optimizer-benchmarking",
+  "title": "How to benchmark binary optimizers on the original objective",
+  "summary": "Benchmark binary optimizers with a common scorer, declared repeated runs, checked constraints and measured time. Label each reference and its proof status.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/binary-optimizer-benchmarking/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python toroidal_maxcut.py",
+    "python balanced_maxcut.py"
+  ],
+  "billed_s_max": 36
+}

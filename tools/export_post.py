@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Export one blog post's companion code from the internal blog branch into posts/<yyyy-mm>-<slug>/.
+"""Export one blog post's companion code from the internal blog branch into posts/<slug>/ (slug = the post's URL slug).
 
     python tools/export_post.py <internal checkout>/.../blog/qubo-puzzles \\
-        --slug qubo-puzzles --month 2026-11 --products qubo --domains puzzles \\
+        --slug qubo-puzzles --products qubo --domains puzzles \\
         --title "Sudoku, N-queens and map coloring as constrained QUBOs" \\
         --summary "One-hot models with exact rows." --level beginner \\
         --denylist /path/outside/the/repo/terms.txt
@@ -85,7 +85,7 @@ class ExportError(RuntimeError):
 # `path_roots` (relative to the post, from the export config; default below) to its public place:
 #   "shared"      -> <repo>/shared (examplekit, circuitkit, qaoakit)
 #   "post-tests"  -> this post's own tests/ (the shared test helpers are copied there)
-# A directory inside the post keeps its expression; a sibling post maps to posts/<month>-<sibling>/; anything
+# A directory inside the post keeps its expression; a sibling post maps to posts/<sibling>/; anything
 # else stops the export.
 DEFAULT_PATH_ROOTS = {"..": "shared", "../tests": "post-tests"}
 _PL = '__import__("pathlib").Path(__file__).resolve()'
@@ -126,8 +126,8 @@ def _namespace(tree: ast.AST, text: str, internal_file: Path) -> dict:
     return ns
 
 
-def rewrite_paths(text: str, rel: Path, post_src: Path, path_roots: Dict[str, str], month: str) -> str:
-    """Rewrite the sys.path entries of one post file (internal place post_src/rel) for posts/<month>-<post>/rel."""
+def rewrite_paths(text: str, rel: Path, post_src: Path, path_roots: Dict[str, str], month: str = "") -> str:
+    """Rewrite the sys.path entries of one post file (internal place post_src/rel) for posts/<post>/rel."""
     try:
         tree = ast.parse(text)
     except SyntaxError as exc:
@@ -154,7 +154,7 @@ def rewrite_paths(text: str, rel: Path, post_src: Path, path_roots: Dict[str, st
             new = f'str({_PL}.parents[{k - 2}] / "tests")'
         elif os.path.dirname(target) == blog_dir and os.path.isdir(target):
             sib = os.path.basename(target)
-            new = f'str(next(iter(sorted({_PL}.parents[{k - 1}].glob("*-{sib}")))))'
+            new = f'str({_PL}.parents[{k - 1}] / "{sib}")'
         else:
             raise ExportError(f"{rel}:{node.lineno}: `{src}` points outside the post and its helpers")
         edits.append((node.lineno, node.col_offset, node.end_lineno, node.end_col_offset, new))
@@ -406,12 +406,13 @@ def export(src: Path, dest_root: Path, meta: dict, *, denylists: List[str], draf
     if require_denylist and not denylists:
         raise ExportError("no denylist: pass --denylist or set FOURCOLORS_LEAK_DENYLIST (organization terms are "
                           "kept outside the repository)")
-    if not re.fullmatch(r"20\d\d-[01]\d", meta["month"]) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]):
-        raise ExportError("month must be yyyy-mm and slug lowercase letters, digits and dashes")
+    if (meta.get("month") and not re.fullmatch(r"20\d\d-[01]\d", meta["month"])) or \
+            not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]):
+        raise ExportError("month (optional) must be yyyy-mm and slug lowercase letters, digits and dashes")
     known = P.by_slug()
     if not meta.get("products") or any(s not in known for s in meta["products"]):
         raise ExportError(f"products must be one or more of {sorted(known)} (products.json)")
-    name = f"{meta['month']}-{meta['slug']}"
+    name = meta["slug"]
     dest = dest_root / name
     if dest.exists() and not force:
         raise ExportError(f"{dest} exists (use --force to replace it)")
@@ -439,7 +440,7 @@ def export(src: Path, dest_root: Path, meta: dict, *, denylists: List[str], draf
             text = origin.read_text(encoding="utf-8")
             if rel.suffix == ".py":
                 if rel not in extra:
-                    text = rewrite_paths(text, rel, src, path_roots, meta["month"])
+                    text = rewrite_paths(text, rel, src, path_roots)
                 text = transform_python(text, str(rel), kit_map, refuse_imports)
             elif rel == Path("README.md"):
                 text = transform_readme(text, meta, kit_map=kit_map, code_only_mode=code_only_mode)
@@ -450,7 +451,7 @@ def export(src: Path, dest_root: Path, meta: dict, *, denylists: List[str], draf
             out = stage / rel
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(text, encoding="utf-8")
-        example = {"kind": "post", "slug": meta["slug"], "month": meta["month"], "title": meta["title"],
+        example = {"kind": "post", "slug": meta["slug"], "title": meta["title"],
                    "summary": meta.get("summary", ""), "products": list(meta["products"]),
                    "domains": meta.get("domains", []), "level": meta.get("level", "intermediate"),
                    "post_url": meta.get("post_url") or None, "requires": requires(meta["products"], known),
@@ -477,7 +478,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("src", help="the post directory in an internal checkout of the blog branch")
     p.add_argument("--slug", required=True)
-    p.add_argument("--month", required=True, help="publication month, yyyy-mm")
+    p.add_argument("--month", default="", help="ignored: post folders are posts/<slug>/ (kept for old scripts)")
     p.add_argument("--title", help="default: the README's first '# ' heading")
     p.add_argument("--summary", default="")
     p.add_argument("--products", help="comma-separated product slugs from products.json, e.g. qubo or "

@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "qubo-puzzles",
+  "title": "Model N-queens, Sudoku and map coloring with exact constraints",
+  "summary": "Model N-queens, Sudoku and map coloring in Python with exact constraints, then decode each answer and check it with independent code.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/qubo-puzzles/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python n_queens.py",
+    "python sudoku.py",
+    "python map_coloring.py"
+  ],
+  "billed_s_max": 21
+}

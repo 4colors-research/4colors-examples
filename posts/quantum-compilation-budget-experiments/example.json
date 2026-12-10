@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "quantum-compilation-budget-experiments",
+  "title": "How much compilation time does a quantum circuit need?",
+  "summary": "On IBM's Grover tutorial circuit, the 4colors Quantum Compiler reached two-qubit depths of 8,994 to 9,393 in 1 s; Qiskit level 3's best of ten runs: 9,914.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/quantum-compilation-budget-experiments/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python grover_budget_ladder.py"
+  ],
+  "billed_s_max": 62
+}

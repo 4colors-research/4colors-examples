@@ -1,0 +1,22 @@
+{
+  "kind": "post",
+  "slug": "verifying-compiled-quantum-circuits",
+  "title": "Read a compiled circuit’s verification result",
+  "summary": "A basis-state test can miss a phase error. Choose a verification method that matches the operation, and read what its result actually proves.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/verifying-compiled-quantum-circuits/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python fault_checks.py",
+    "python read_label.py",
+    "python check_it_yourself.py",
+    "python metrics_and_verification.py",
+    "python clifford_check.py"
+  ],
+  "billed_s_max": 9
+}

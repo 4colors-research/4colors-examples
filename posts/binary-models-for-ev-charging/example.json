@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "binary-models-for-ev-charging",
+  "title": "Schedule EV charging under a site power cap with exact rows",
+  "summary": "Schedule charging sessions under vehicle, connector and site power limits, and measure the energy or service delivered, not just the number of cars served.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/binary-models-for-ev-charging/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python small_site.py",
+    "python must_charge.py"
+  ],
+  "billed_s_max": 3
+}

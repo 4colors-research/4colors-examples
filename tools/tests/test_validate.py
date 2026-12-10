@@ -37,8 +37,8 @@ GOOD = [
     ("tutorials/joint/solve-then-compile", dict(kind="tutorial", slug="solve-then-compile",
                                                 products=["qubo", "compiler"],
                                                 docs_url=DOCS + "tutorials/solve-then-compile/")),
-    ("posts/2026-11-puzzles", dict(kind="post", slug="puzzles", month="2026-11", products=["qubo", "compiler"],
-                                   post_url="https://4colors-research.com/blog/puzzles/")),
+    ("posts/puzzles", dict(kind="post", slug="puzzles", products=["qubo", "compiler"],
+                           post_url="https://4colors-research.com/blog/puzzles/")),
 ]
 
 
@@ -47,6 +47,7 @@ def test_a_good_repository_passes(tmp_path):
 
 
 def problems(tmp_path, path, **meta):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     return validate.validate(repo_with(tmp_path, (path, meta)))
 
 
@@ -80,15 +81,40 @@ def test_joint_needs_two_products(tmp_path):
     assert any("two or more products" in e for e in errs)
 
 
-def test_post_folder_and_month(tmp_path):
-    errs = problems(tmp_path, "posts/2026-10-puzzles", kind="post", slug="puzzles", month="2026-11",
-                    products=["qubo"])
-    assert any("posts/2026-11-puzzles/" in e for e in errs)
+def test_post_folder_is_the_slug_without_a_date(tmp_path):
+    errs = problems(tmp_path, "posts/2026-11-puzzles", kind="post", slug="puzzles", products=["qubo"])
+    assert any("posts/puzzles/" in e for e in errs)
+
+
+def test_post_month_is_optional_but_checked(tmp_path):
+    assert problems(tmp_path, "posts/puzzles", kind="post", slug="puzzles", products=["qubo"]) == []
+    errs = problems(tmp_path / "b", "posts/puzzles", kind="post", slug="puzzles", month="Nov", products=["qubo"])
+    assert any("month, if given, is yyyy-mm" in e for e in errs)
+
+
+def test_post_run_may_be_a_list_of_scripts(tmp_path):
+    assert problems(tmp_path, "posts/puzzles", kind="post", slug="puzzles", products=["qubo"],
+                    run=["python s.py", "python s.py"], billed_s_max=3) == []
+    errs = problems(tmp_path / "b", "posts/puzzles", kind="post", slug="puzzles", products=["qubo"],
+                    run=["python s.py", "python missing.py"], billed_s_max=3)
+    assert any("run must be" in e for e in errs)
+    errs = problems(tmp_path / "c", "posts/puzzles", kind="post", slug="puzzles", products=["qubo"],
+                    run="python s.py", billed_s_max=0)
+    assert any("billed_s_max" in e for e in errs)
+
+
+def test_a_sibling_import_needs_the_sibling(tmp_path):
+    repo = repo_with(tmp_path, *GOOD)
+    (repo / "posts" / "puzzles" / "r.py").write_text(
+        'import sys\nsys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[1] / "other"))\n')
+    assert any("imports from the post 'other'" in e for e in validate.validate(repo))
+    (repo / "posts" / "other").mkdir()
+    assert not any("other" in e for e in validate.validate(repo))
 
 
 def test_duplicate_slugs(tmp_path):
-    repo = repo_with(tmp_path, *GOOD, ("posts/2026-12-qubo-maxcut", dict(kind="post", slug="qubo-maxcut",
-                                                                          month="2026-12", products=["qubo"])))
+    repo = repo_with(tmp_path, *GOOD, ("posts/qubo-maxcut", dict(kind="post", slug="qubo-maxcut",
+                                                                  products=["qubo"])))
     assert any("slug 'qubo-maxcut' is also used by" in e for e in validate.validate(repo))
 
 

@@ -1,0 +1,21 @@
+{
+  "kind": "post",
+  "slug": "qubo-density-and-representation",
+  "title": "When QUBO density matters more than variable count",
+  "summary": "Two models with 100,000 variables can have 150,000 or 12.8 million couplings. Count interactions before choosing a representation.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/qubo-density-and-representation/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python ring_degree.py",
+    "python mimo_detection.py",
+    "python penalty_vs_exact_rows.py",
+    "python rounding_check.py"
+  ],
+  "billed_s_max": 4
+}

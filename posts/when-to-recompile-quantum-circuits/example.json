@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "when-to-recompile-quantum-circuits",
+  "title": "When is it worth recompiling a quantum circuit?",
+  "summary": "Keep a compiled circuit while it is valid and useful. Recompile when the target changes or the remaining shots justify a new search.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/when-to-recompile-quantum-circuits/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python compile_ring.py",
+    "python recompile_failed_coupler.py"
+  ],
+  "billed_s_max": 2
+}

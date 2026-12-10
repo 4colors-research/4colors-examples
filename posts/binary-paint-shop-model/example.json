@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "binary-paint-shop-model",
+  "title": "The binary paint-shop problem: fewer color changes in a fixed sequence",
+  "summary": "Each car is painted twice, once in each color; on random sequences of 1,000 and 10,000 cars, 5 s jobs needed a little over half of greedy's color changes.",
+  "products": [
+    "qubo",
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/binary-paint-shop-model/",
+  "requires": "fourcolors[optimizer,qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python paint_shop_qubo.py"
+  ],
+  "billed_s_max": 1
+}

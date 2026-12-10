@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "approximate-quantum-fourier-transforms",
+  "title": "Approximate QFT: decide which rotations to keep",
+  "summary": "Dropping small rotations cut a 16-qubit quantum Fourier transform from 351 to 182 two-qubit gates. Choose the cutoff using the error you can afford.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/approximate-quantum-fourier-transforms/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python truncated_qft.py",
+    "python compiler_approximation.py"
+  ],
+  "billed_s_max": 40
+}

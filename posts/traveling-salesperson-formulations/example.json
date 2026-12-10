@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "traveling-salesperson-formulations",
+  "title": "Model a traveling salesperson tour with exact rows",
+  "summary": "A traveling salesperson tour is a permutation, not a collection of short edges. Keep visit rules exact and score the decoded route on original distances.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/traveling-salesperson-formulations/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python tsp_exact_rows.py",
+    "python tsp_penalties.py"
+  ],
+  "billed_s_max": 2
+}

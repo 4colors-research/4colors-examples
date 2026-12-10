@@ -1,0 +1,19 @@
+{
+  "kind": "post",
+  "slug": "quantum-hardware-topology",
+  "title": "How a hardware graph changes circuit compilation",
+  "summary": "Device graphs change circuit gate counts. Compare working coupling graphs on the circuits and metrics your experiment uses.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/quantum-hardware-topology/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python compare_graphs.py",
+    "python read_compile.py"
+  ],
+  "billed_s_max": 160
+}

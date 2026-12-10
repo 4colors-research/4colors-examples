@@ -1,0 +1,16 @@
+{
+  "kind": "post",
+  "slug": "compiler-biggest-circuits",
+  "title": "The biggest circuits: where the service says no, and why",
+  "summary": "",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": null,
+  "requires": "fourcolors>=1.0.2",
+  "tests": true,
+  "code_only": true,
+  "exported_utc": "2026-11-24T18:59:07Z"
+}

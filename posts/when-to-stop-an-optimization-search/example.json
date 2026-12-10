@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "when-to-stop-an-optimization-search",
+  "title": "When should you stop an optimization search?",
+  "summary": "A usable incumbent can arrive before search ends, so set the stopping rule and fallback in advance, using the objective and deadline that matter.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/when-to-stop-an-optimization-search/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python stop_at_target.py",
+    "python stop_at_deadline.py",
+    "python replay_patience.py"
+  ],
+  "billed_s_max": 70
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "post",
+  "slug": "selecting-quantum-optimization-experiments",
+  "title": "Establish a classical reference before spending QPU time",
+  "summary": "Before paying for QPU time, test whether classical methods already solve the same graph. A proved optimum can tell you which benchmark to replace.",
+  "products": [
+    "qubo",
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/selecting-quantum-optimization-experiments/",
+  "requires": "fourcolors[optimizer,qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python five_cycle.py",
+    "python qoblib_graphs.py",
+    "python kings_lattice.py"
+  ],
+  "billed_s_max": 4
+}

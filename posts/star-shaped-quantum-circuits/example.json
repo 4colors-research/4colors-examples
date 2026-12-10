@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "star-shaped-quantum-circuits",
+  "title": "How much does routing cost in shared-target quantum circuits?",
+  "summary": "On a 100-qubit Bernstein-Vazirani circuit, the 4colors Quantum Compiler used 106 two-qubit gates to Qiskit level 3's 304, within the 0.46 s Qiskit took.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/star-shaped-quantum-circuits/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python bv_oracle_route.py"
+  ],
+  "billed_s_max": 10
+}

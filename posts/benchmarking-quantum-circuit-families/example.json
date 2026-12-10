@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "benchmarking-quantum-circuit-families",
+  "title": "Why circuit families matter in compiler benchmarks",
+  "summary": "Circuit families change a compiler comparison: the median gate-count ratio and the ratio of total gates answer different workload questions.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/benchmarking-quantum-circuit-families/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python family_report.py"
+  ],
+  "billed_s_max": 30
+}

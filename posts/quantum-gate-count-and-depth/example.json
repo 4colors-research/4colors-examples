@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "quantum-gate-count-and-depth",
+  "title": "Gate count, depth and the cost of a quantum circuit",
+  "summary": "Gate count measures work; depth measures sequential layers. Compile for the metric that limits your experiment and inspect the other one too.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/quantum-gate-count-and-depth/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python count_vs_depth.py"
+  ],
+  "billed_s_max": 20
+}

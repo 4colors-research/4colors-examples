@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "quantum-observables-and-noise",
+  "title": "Fit more excitation operators within a quantum circuit budget",
+  "summary": "For IBM’s nuclear simulation circuits, the deepest circuit fell from 219 to 98 two-qubit layers against Qiskit level 3, with 10 s budgets.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/quantum-observables-and-noise/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python compile_packing.py",
+    "python qiskit_baseline.py",
+    "python prefix_search.py"
+  ],
+  "billed_s_max": 46
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "compile-once-bind-many",
+  "title": "Compile a parameterized quantum circuit once or bind first?",
+  "summary": "Reuse one parameterized compile across evaluations, or bind first when particular angles simplify the circuit, and compare the cost of both workflows.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/compile-once-bind-many/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python compile_once_bind_first.py"
+  ],
+  "billed_s_max": 14
+}

@@ -81,3 +81,10 @@ def test_this_repository_is_clean():
     found = lc.check_paths([str(REPO)], allow=lc.load_allowlist(lc.DEFAULT_ALLOWLIST),
                            skip=[lc.DEFAULT_ALLOWLIST])
     assert found == [], "\n".join(str(f) for f in found)
+
+
+def test_python_code_is_not_a_placeholder():
+    code = "dist, queue = {source: 0}, [" + "source]\n"
+    assert not lc.check_text(code, "bfs.py")
+    assert [f.rule for f in lc.check_text("x = 1  # [" + "N] items\n", "a.py")] == ["placeholder"]
+    assert [f.rule for f in lc.check_text(code, "notes.md")] == ["placeholder"]

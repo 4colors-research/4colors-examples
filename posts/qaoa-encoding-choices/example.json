@@ -1,0 +1,21 @@
+{
+  "kind": "post",
+  "slug": "qaoa-encoding-choices",
+  "title": "QAOA circuit design: encoding choices change the workload",
+  "summary": "Compare QAOA encodings, ansatz choices and compiled circuits separately. Match training effort before interpreting a change in gate count.",
+  "products": [
+    "compiler",
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/qaoa-encoding-choices/",
+  "requires": "fourcolors[optimizer,qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python starting_distribution.py",
+    "python encodings.py",
+    "python multi_angle.py"
+  ],
+  "billed_s_max": 50
+}

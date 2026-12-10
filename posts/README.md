@@ -1,6 +1,6 @@
 # Blog-post companion code
 
-One folder per post, named `<yyyy-mm>-<slug>/`, with:
+One folder per post, named for the post's URL slug (`posts/<slug>/`, no date), with:
 
 - `README.md`: what you will learn, the model, the commands, and a link to the post (the numbers and charts live
   in the post, which names the release they were measured on);

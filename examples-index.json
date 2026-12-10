@@ -9,43 +9,134 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-aircraft-loading",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-aircraft-loading",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-aircraft-loading",
+   "path": "posts/aircraft-loading",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/aircraft-loading",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/aircraft-loading",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "compiler-2d-magnet",
+   "slug": "approximate-quantum-fourier-transforms",
    "kind": "post",
-   "title": "A 2D magnet on a heavy-hex chip: fewer two-qubit gates per Trotter step",
+   "title": "Approximate QFT: decide which rotations to keep",
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-compiler-2d-magnet",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-2d-magnet",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-2d-magnet",
+   "path": "posts/approximate-quantum-fourier-transforms",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/approximate-quantum-fourier-transforms",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/approximate-quantum-fourier-transforms",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/insights/approximate-quantum-fourier-transforms/",
    "docs_path": null,
-   "post_path": null
+   "post_path": "/insights/approximate-quantum-fourier-transforms/"
   },
   {
-   "slug": "compiler-approximate-qft",
+   "slug": "benchmarking-quantum-circuit-families",
    "kind": "post",
-   "title": "Approximate QFT, measured like for like",
+   "title": "Why circuit families matter in compiler benchmarks",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/benchmarking-quantum-circuit-families",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/benchmarking-quantum-circuit-families",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/benchmarking-quantum-circuit-families",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/benchmarking-quantum-circuit-families/",
+   "docs_path": null,
+   "post_path": "/explore/benchmarking-quantum-circuit-families/"
+  },
+  {
+   "slug": "binary-image-denoising",
+   "kind": "post",
+   "title": "When to use more than a graph cut for binary images",
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-compiler-approximate-qft",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-approximate-qft",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-approximate-qft",
+   "path": "posts/binary-image-denoising",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/binary-image-denoising",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/binary-image-denoising",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/insights/binary-image-denoising/",
    "docs_path": null,
-   "post_path": null
+   "post_path": "/insights/binary-image-denoising/"
+  },
+  {
+   "slug": "binary-models-for-ev-charging",
+   "kind": "post",
+   "title": "Schedule EV charging under a site power cap with exact rows",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/binary-models-for-ev-charging",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/binary-models-for-ev-charging",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/binary-models-for-ev-charging",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/binary-models-for-ev-charging/",
+   "docs_path": null,
+   "post_path": "/insights/binary-models-for-ev-charging/"
+  },
+  {
+   "slug": "binary-optimizer-benchmarking",
+   "kind": "post",
+   "title": "How to benchmark binary optimizers on the original objective",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/binary-optimizer-benchmarking",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/binary-optimizer-benchmarking",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/binary-optimizer-benchmarking",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/binary-optimizer-benchmarking/",
+   "docs_path": null,
+   "post_path": "/explore/binary-optimizer-benchmarking/"
+  },
+  {
+   "slug": "binary-paint-shop-model",
+   "kind": "post",
+   "title": "The binary paint-shop problem: fewer color changes in a fixed sequence",
+   "products": [
+    "qubo",
+    "compiler"
+   ],
+   "path": "posts/binary-paint-shop-model",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/binary-paint-shop-model",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/binary-paint-shop-model",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/binary-paint-shop-model/",
+   "docs_path": null,
+   "post_path": "/insights/binary-paint-shop-model/"
+  },
+  {
+   "slug": "binary-rna-stem-selection",
+   "kind": "post",
+   "title": "RNA folding as a binary stem-selection problem",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/binary-rna-stem-selection",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/binary-rna-stem-selection",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/binary-rna-stem-selection",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/binary-rna-stem-selection/",
+   "docs_path": null,
+   "post_path": "/insights/binary-rna-stem-selection/"
+  },
+  {
+   "slug": "compile-once-bind-many",
+   "kind": "post",
+   "title": "Compile a parameterized quantum circuit once or bind first?",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/compile-once-bind-many",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/compile-once-bind-many",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/compile-once-bind-many",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/compile-once-bind-many/",
+   "docs_path": null,
+   "post_path": "/explore/compile-once-bind-many/"
   },
   {
    "slug": "compiler-biggest-circuits",
@@ -54,69 +145,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-compiler-biggest-circuits",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-biggest-circuits",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-biggest-circuits",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-broken-couplers",
-   "kind": "post",
-   "title": "The coupler that wasn't there: what happens when your compiler isn't told",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-broken-couplers",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-broken-couplers",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-broken-couplers",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-bv-routing",
-   "kind": "post",
-   "title": "Trivial on paper, a routing nightmare on heavy-hex: Bernstein-Vazirani at 150 qubits",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-bv-routing",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-bv-routing",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-bv-routing",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-custom-chips",
-   "kind": "post",
-   "title": "Which chip shape suits chemistry, QAOA or adders? Custom targets and the topology tax",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-custom-chips",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-custom-chips",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-custom-chips",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-depth-or-gates",
-   "kind": "post",
-   "title": "Depth or gates? Choosing what the compiler minimizes",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-depth-or-gates",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-depth-or-gates",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-depth-or-gates",
+   "path": "posts/compiler-biggest-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/compiler-biggest-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/compiler-biggest-circuits",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -129,9 +160,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-compiler-edge-of-possible",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-edge-of-possible",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-edge-of-possible",
+   "path": "posts/compiler-edge-of-possible",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/compiler-edge-of-possible",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/compiler-edge-of-possible",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -144,99 +175,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-compiler-give-it-seconds",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-give-it-seconds",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-give-it-seconds",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-longer-compiles",
-   "kind": "post",
-   "title": "Give it a second, and when longer pays: what more compile time buys, for 4colors and for Qiskit",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-longer-compiles",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-longer-compiles",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-longer-compiles",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-noisy-observables",
-   "kind": "post",
-   "title": "Fewer gates, better answers? Chemistry, finance and materials observables under a stated noise model",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-noisy-observables",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-noisy-observables",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-noisy-observables",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-report-card",
-   "kind": "post",
-   "title": "Which circuits gain most: a compiler report card by family",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-report-card",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-report-card",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-report-card",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-shor-arithmetic",
-   "kind": "post",
-   "title": "The arithmetic inside Shor's algorithm, compiled: 100-qubit adders on a heavy-hex chip",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-compiler-shor-arithmetic",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-shor-arithmetic",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-shor-arithmetic",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-side-by-side",
-   "kind": "post",
-   "title": "Look inside the output: three compilers, one circuit, gate by gate",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-compiler-side-by-side",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-side-by-side",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-side-by-side",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "compiler-verification",
-   "kind": "post",
-   "title": "Verified, approximate, unverified: reading a compiler's receipt",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-compiler-verification",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-compiler-verification",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-compiler-verification",
+   "path": "posts/compiler-give-it-seconds",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/compiler-give-it-seconds",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/compiler-give-it-seconds",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -249,9 +190,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-domain-ene-2",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-domain-ene-2",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-domain-ene-2",
+   "path": "posts/domain-ene-2",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/domain-ene-2",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/domain-ene-2",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -264,9 +205,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-domain-fin-2",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-domain-fin-2",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-domain-fin-2",
+   "path": "posts/domain-fin-2",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/domain-fin-2",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/domain-fin-2",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -279,9 +220,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-domain-gr-2",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-domain-gr-2",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-domain-gr-2",
+   "path": "posts/domain-gr-2",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/domain-gr-2",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/domain-gr-2",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -294,9 +235,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-domain-log-3",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-domain-log-3",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-domain-log-3",
+   "path": "posts/domain-log-3",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/domain-log-3",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/domain-log-3",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -309,9 +250,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-domain-ml-1",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-domain-ml-1",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-domain-ml-1",
+   "path": "posts/domain-ml-1",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/domain-ml-1",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/domain-ml-1",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -324,29 +265,43 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-hardware-native-cost",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-hardware-native-cost",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-hardware-native-cost",
+   "path": "posts/hardware-native-cost",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/hardware-native-cost",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/hardware-native-cost",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "paint-shop-problem",
+   "slug": "inspecting-compiled-circuits",
    "kind": "post",
-   "title": "The paint shop problem: one car line, solved as a QUBO and compiled as QAOA",
+   "title": "Reading compiled quantum circuits gate by gate",
    "products": [
-    "qubo",
     "compiler"
    ],
-   "path": "posts/2026-11-paint-shop-problem",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-paint-shop-problem",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-paint-shop-problem",
+   "path": "posts/inspecting-compiled-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/inspecting-compiled-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/inspecting-compiled-circuits",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/explore/inspecting-compiled-circuits/",
    "docs_path": null,
-   "post_path": null
+   "post_path": "/explore/inspecting-compiled-circuits/"
+  },
+  {
+   "slug": "measuring-quantum-output-quality",
+   "kind": "post",
+   "title": "How to measure whether a quantum circuit returns useful answers",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/measuring-quantum-output-quality",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/measuring-quantum-output-quality",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/measuring-quantum-output-quality",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/measuring-quantum-output-quality/",
+   "docs_path": null,
+   "post_path": "/explore/measuring-quantum-output-quality/"
   },
   {
    "slug": "parametric-compile-late",
@@ -355,24 +310,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-parametric-compile-late",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-parametric-compile-late",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-parametric-compile-late",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "parametric-compile-once",
-   "kind": "post",
-   "title": "Compile once, bind a thousand times",
-   "products": [
-    "compiler"
-   ],
-   "path": "posts/2026-11-parametric-compile-once",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-parametric-compile-once",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-parametric-compile-once",
+   "path": "posts/parametric-compile-late",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/parametric-compile-late",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/parametric-compile-late",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -385,9 +325,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-parametric-landscape",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-parametric-landscape",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-parametric-landscape",
+   "path": "posts/parametric-landscape",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/parametric-landscape",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/parametric-landscape",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -400,44 +340,60 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-parametric-large",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-parametric-large",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-parametric-large",
+   "path": "posts/parametric-large",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/parametric-large",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/parametric-large",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "pauli-grouping-coloring",
+   "slug": "pauli-measurement-grouping",
    "kind": "post",
-   "title": "Measure fewer times: Pauli grouping as graph coloring, priced in compiled gates",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-pauli-grouping-coloring",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-pauli-grouping-coloring",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-pauli-grouping-coloring",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qaoa-encodings",
-   "kind": "post",
-   "title": "One problem, three encodings: what a constraint costs in gates",
+   "title": "Group Pauli measurements by their compatibility",
    "products": [
     "qubo",
     "compiler"
    ],
-   "path": "posts/2026-11-qaoa-encodings",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qaoa-encodings",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qaoa-encodings",
+   "path": "posts/pauli-measurement-grouping",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/pauli-measurement-grouping",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/pauli-measurement-grouping",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/insights/pauli-measurement-grouping/",
    "docs_path": null,
-   "post_path": null
+   "post_path": "/insights/pauli-measurement-grouping/"
+  },
+  {
+   "slug": "published-qubo-showcases",
+   "kind": "post",
+   "title": "D-Wave's published knapsack benchmark compared with a classical QUBO solver",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/published-qubo-showcases",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/published-qubo-showcases",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/published-qubo-showcases",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/published-qubo-showcases/",
+   "docs_path": null,
+   "post_path": "/insights/published-qubo-showcases/"
+  },
+  {
+   "slug": "qaoa-encoding-choices",
+   "kind": "post",
+   "title": "QAOA circuit design: encoding choices change the workload",
+   "products": [
+    "compiler",
+    "qubo"
+   ],
+   "path": "posts/qaoa-encoding-choices",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qaoa-encoding-choices",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qaoa-encoding-choices",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/qaoa-encoding-choices/",
+   "docs_path": null,
+   "post_path": "/insights/qaoa-encoding-choices/"
   },
   {
    "slug": "qaoa-solve-then-compile",
@@ -447,9 +403,9 @@
     "qubo",
     "compiler"
    ],
-   "path": "posts/2026-11-qaoa-solve-then-compile",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qaoa-solve-then-compile",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qaoa-solve-then-compile",
+   "path": "posts/qaoa-solve-then-compile",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qaoa-solve-then-compile",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qaoa-solve-then-compile",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -462,9 +418,9 @@
    "products": [
     "compiler"
    ],
-   "path": "posts/2026-11-qaoa-zoo",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qaoa-zoo",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qaoa-zoo",
+   "path": "posts/qaoa-zoo",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qaoa-zoo",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qaoa-zoo",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -478,13 +434,118 @@
     "qubo",
     "compiler"
    ],
-   "path": "posts/2026-11-qldpc-end-to-end",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qldpc-end-to-end",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qldpc-end-to-end",
+   "path": "posts/qldpc-end-to-end",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qldpc-end-to-end",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qldpc-end-to-end",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
+  },
+  {
+   "slug": "quantum-arithmetic-relative-phases",
+   "kind": "post",
+   "title": "When relative-phase gates help quantum arithmetic",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-arithmetic-relative-phases",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-arithmetic-relative-phases",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-arithmetic-relative-phases",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-arithmetic-relative-phases/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-arithmetic-relative-phases/"
+  },
+  {
+   "slug": "quantum-compilation-budget-experiments",
+   "kind": "post",
+   "title": "How much compilation time does a quantum circuit need?",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-compilation-budget-experiments",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-compilation-budget-experiments",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-compilation-budget-experiments",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/quantum-compilation-budget-experiments/",
+   "docs_path": null,
+   "post_path": "/explore/quantum-compilation-budget-experiments/"
+  },
+  {
+   "slug": "quantum-compiler-ibm-hardware-results",
+   "kind": "post",
+   "title": "Compiler results on IBM Kingston and IBM Fez",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-compiler-ibm-hardware-results",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-compiler-ibm-hardware-results",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-compiler-ibm-hardware-results",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-compiler-ibm-hardware-results/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-compiler-ibm-hardware-results/"
+  },
+  {
+   "slug": "quantum-gate-count-and-depth",
+   "kind": "post",
+   "title": "Gate count, depth and the cost of a quantum circuit",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-gate-count-and-depth",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-gate-count-and-depth",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-gate-count-and-depth",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-gate-count-and-depth/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-gate-count-and-depth/"
+  },
+  {
+   "slug": "quantum-hardware-topology",
+   "kind": "post",
+   "title": "How a hardware graph changes circuit compilation",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-hardware-topology",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-hardware-topology",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-hardware-topology",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-hardware-topology/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-hardware-topology/"
+  },
+  {
+   "slug": "quantum-magnetic-lattice-circuits",
+   "kind": "post",
+   "title": "Reduce two-qubit depth in Hamiltonian simulation circuits",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-magnetic-lattice-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-magnetic-lattice-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-magnetic-lattice-circuits",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-magnetic-lattice-circuits/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-magnetic-lattice-circuits/"
+  },
+  {
+   "slug": "quantum-observables-and-noise",
+   "kind": "post",
+   "title": "Fit more excitation operators within a quantum circuit budget",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/quantum-observables-and-noise",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/quantum-observables-and-noise",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/quantum-observables-and-noise",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/quantum-observables-and-noise/",
+   "docs_path": null,
+   "post_path": "/insights/quantum-observables-and-noise/"
   },
   {
    "slug": "qubo-4k-denoise",
@@ -493,58 +554,28 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-4k-denoise",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-4k-denoise",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-4k-denoise",
+   "path": "posts/qubo-4k-denoise",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-4k-denoise",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-4k-denoise",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "qubo-dense-100k",
+   "slug": "qubo-density-and-representation",
    "kind": "post",
-   "title": "Dense QUBOs at 100,000 variables: degree 4 to 256",
+   "title": "When QUBO density matters more than variable count",
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-dense-100k",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-dense-100k",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-dense-100k",
+   "path": "posts/qubo-density-and-representation",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-density-and-representation",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-density-and-representation",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/insights/qubo-density-and-representation/",
    "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-ev-charging",
-   "kind": "post",
-   "title": "EV smart charging as a maximum independent set, from 100 to 100,000 tasks",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-ev-charging",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-ev-charging",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-ev-charging",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-exact-constraints",
-   "kind": "post",
-   "title": "Stop tuning penalty weights: exact constraints for QUBO and CQM",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-exact-constraints",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-exact-constraints",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-exact-constraints",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
+   "post_path": "/insights/qubo-density-and-representation/"
   },
   {
    "slug": "qubo-huge-spin-glass",
@@ -553,13 +584,28 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-huge-spin-glass",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-huge-spin-glass",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-huge-spin-glass",
+   "path": "posts/qubo-huge-spin-glass",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-huge-spin-glass",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-huge-spin-glass",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
+  },
+  {
+   "slug": "qubo-linear-constraints",
+   "kind": "post",
+   "title": "When linear constraints should remain linear",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/qubo-linear-constraints",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-linear-constraints",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-linear-constraints",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/qubo-linear-constraints/",
+   "docs_path": null,
+   "post_path": "/explore/qubo-linear-constraints/"
   },
   {
    "slug": "qubo-million-anytime",
@@ -568,9 +614,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-million-anytime",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-million-anytime",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-million-anytime",
+   "path": "posts/qubo-million-anytime",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-million-anytime",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-million-anytime",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -583,24 +629,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-mimo-detection",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-mimo-detection",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-mimo-detection",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-portfolio",
-   "kind": "post",
-   "title": "Pick exactly k stocks: portfolio selection with a cardinality row",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-portfolio",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-portfolio",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-portfolio",
+   "path": "posts/qubo-mimo-detection",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-mimo-detection",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-mimo-detection",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -609,32 +640,17 @@
   {
    "slug": "qubo-puzzles",
    "kind": "post",
-   "title": "Sudoku, N-queens and map coloring: puzzles as constrained QUBOs",
+   "title": "Model N-queens, Sudoku and map coloring with exact constraints",
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-puzzles",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-puzzles",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-puzzles",
+   "path": "posts/qubo-puzzles",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-puzzles",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-puzzles",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/explore/qubo-puzzles/",
    "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-rna-folding",
-   "kind": "post",
-   "title": "RNA folding QUBOs, refereed: the model the papers posed, solved and checked exactly",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-rna-folding",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-rna-folding",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-rna-folding",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
+   "post_path": "/explore/qubo-puzzles/"
   },
   {
    "slug": "qubo-road-network",
@@ -643,9 +659,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-road-network",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-road-network",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-road-network",
+   "path": "posts/qubo-road-network",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-road-network",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-road-network",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -658,24 +674,9 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-solver-showdown",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-solver-showdown",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-solver-showdown",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-stop-and-stream",
-   "kind": "post",
-   "title": "Stop paying for idle seconds: stop, stream and incumbents",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-stop-and-stream",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-stop-and-stream",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-stop-and-stream",
+   "path": "posts/qubo-solver-showdown",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-solver-showdown",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-solver-showdown",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
@@ -688,59 +689,28 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-structure-wins",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-structure-wins",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-structure-wins",
+   "path": "posts/qubo-structure-wins",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-structure-wins",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-structure-wins",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "qubo-ten-graph-problems",
+   "slug": "qubo-warm-starts",
    "kind": "post",
-   "title": "Ten graph problems as QUBOs, ten lines each",
+   "title": "When a previous solution helps a new optimization search",
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-qubo-ten-graph-problems",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-ten-graph-problems",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-ten-graph-problems",
+   "path": "posts/qubo-warm-starts",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/qubo-warm-starts",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/qubo-warm-starts",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/explore/qubo-warm-starts/",
    "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-tsp-honestly",
-   "kind": "post",
-   "title": "QUBO is the wrong encoding for TSP; here is the right tool",
-   "products": [
-    "qubo",
-    "compiler"
-   ],
-   "path": "posts/2026-11-qubo-tsp-honestly",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-tsp-honestly",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-tsp-honestly",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
-  },
-  {
-   "slug": "qubo-warm-start",
-   "kind": "post",
-   "title": "Warm starts: re-solving tomorrow's problem from today's answer",
-   "products": [
-    "qubo"
-   ],
-   "path": "posts/2026-11-qubo-warm-start",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-qubo-warm-start",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-qubo-warm-start",
-   "docs_url": null,
-   "post_url": null,
-   "docs_path": null,
-   "post_path": null
+   "post_path": "/explore/qubo-warm-starts/"
   },
   {
    "slug": "referee-qpu-benchmark",
@@ -749,29 +719,164 @@
    "products": [
     "qubo"
    ],
-   "path": "posts/2026-11-referee-qpu-benchmark",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-referee-qpu-benchmark",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-referee-qpu-benchmark",
+   "path": "posts/referee-qpu-benchmark",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/referee-qpu-benchmark",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/referee-qpu-benchmark",
    "docs_url": null,
    "post_url": null,
    "docs_path": null,
    "post_path": null
   },
   {
-   "slug": "worth-qpu-time",
+   "slug": "same-compile-time-quantum-hardware",
    "kind": "post",
-   "title": "Is this instance worth QPU time? A two-call pre-flight check",
+   "title": "Better quantum hardware results with matched compile budgets",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/same-compile-time-quantum-hardware",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/same-compile-time-quantum-hardware",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/same-compile-time-quantum-hardware",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/same-compile-time-quantum-hardware/",
+   "docs_path": null,
+   "post_path": "/insights/same-compile-time-quantum-hardware/"
+  },
+  {
+   "slug": "selecting-quantum-optimization-experiments",
+   "kind": "post",
+   "title": "Establish a classical reference before spending QPU time",
    "products": [
     "qubo",
     "compiler"
    ],
-   "path": "posts/2026-11-worth-qpu-time",
-   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/2026-11-worth-qpu-time",
-   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/2026-11-worth-qpu-time",
+   "path": "posts/selecting-quantum-optimization-experiments",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/selecting-quantum-optimization-experiments",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/selecting-quantum-optimization-experiments",
    "docs_url": null,
-   "post_url": null,
+   "post_url": "https://4colors-research.com/explore/selecting-quantum-optimization-experiments/",
    "docs_path": null,
-   "post_path": null
+   "post_path": "/explore/selecting-quantum-optimization-experiments/"
+  },
+  {
+   "slug": "star-shaped-quantum-circuits",
+   "kind": "post",
+   "title": "How much does routing cost in shared-target quantum circuits?",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/star-shaped-quantum-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/star-shaped-quantum-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/star-shaped-quantum-circuits",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/star-shaped-quantum-circuits/",
+   "docs_path": null,
+   "post_path": "/insights/star-shaped-quantum-circuits/"
+  },
+  {
+   "slug": "swap-networks-for-quantum-optimization",
+   "kind": "post",
+   "title": "Swap networks: plan the interaction order before routing",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/swap-networks-for-quantum-optimization",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/swap-networks-for-quantum-optimization",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/swap-networks-for-quantum-optimization",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/swap-networks-for-quantum-optimization/",
+   "docs_path": null,
+   "post_path": "/insights/swap-networks-for-quantum-optimization/"
+  },
+  {
+   "slug": "ten-graph-optimization-models",
+   "kind": "post",
+   "title": "Ten graph optimization models with exact constraints",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/ten-graph-optimization-models",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/ten-graph-optimization-models",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/ten-graph-optimization-models",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/ten-graph-optimization-models/",
+   "docs_path": null,
+   "post_path": "/explore/ten-graph-optimization-models/"
+  },
+  {
+   "slug": "three-dimensional-spin-glasses",
+   "kind": "post",
+   "title": "More jobs or more seconds? Spending a search budget on a 3D spin glass",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/three-dimensional-spin-glasses",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/three-dimensional-spin-glasses",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/three-dimensional-spin-glasses",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/three-dimensional-spin-glasses/",
+   "docs_path": null,
+   "post_path": "/insights/three-dimensional-spin-glasses/"
+  },
+  {
+   "slug": "traveling-salesperson-formulations",
+   "kind": "post",
+   "title": "Model a traveling salesperson tour with exact rows",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/traveling-salesperson-formulations",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/traveling-salesperson-formulations",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/traveling-salesperson-formulations",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/traveling-salesperson-formulations/",
+   "docs_path": null,
+   "post_path": "/insights/traveling-salesperson-formulations/"
+  },
+  {
+   "slug": "verifying-compiled-quantum-circuits",
+   "kind": "post",
+   "title": "Read a compiled circuit’s verification result",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/verifying-compiled-quantum-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/verifying-compiled-quantum-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/verifying-compiled-quantum-circuits",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/explore/verifying-compiled-quantum-circuits/",
+   "docs_path": null,
+   "post_path": "/explore/verifying-compiled-quantum-circuits/"
+  },
+  {
+   "slug": "when-to-recompile-quantum-circuits",
+   "kind": "post",
+   "title": "When is it worth recompiling a quantum circuit?",
+   "products": [
+    "compiler"
+   ],
+   "path": "posts/when-to-recompile-quantum-circuits",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/when-to-recompile-quantum-circuits",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/when-to-recompile-quantum-circuits",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/when-to-recompile-quantum-circuits/",
+   "docs_path": null,
+   "post_path": "/insights/when-to-recompile-quantum-circuits/"
+  },
+  {
+   "slug": "when-to-stop-an-optimization-search",
+   "kind": "post",
+   "title": "When should you stop an optimization search?",
+   "products": [
+    "qubo"
+   ],
+   "path": "posts/when-to-stop-an-optimization-search",
+   "github_url": "https://github.com/4colors-research/4colors-examples/tree/main/posts/when-to-stop-an-optimization-search",
+   "clone": "git clone https://github.com/4colors-research/4colors-examples\ncd 4colors-examples/posts/when-to-stop-an-optimization-search",
+   "docs_url": null,
+   "post_url": "https://4colors-research.com/insights/when-to-stop-an-optimization-search/",
+   "docs_path": null,
+   "post_path": "/insights/when-to-stop-an-optimization-search/"
   },
   {
    "slug": "quickstart-compiler",

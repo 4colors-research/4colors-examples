@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "pauli-measurement-grouping",
+  "title": "Group Pauli measurements by their compatibility",
+  "summary": "Group compatible Pauli strings to reduce measurement settings. Build the conflict graph using the measurements your hardware can perform.",
+  "products": [
+    "qubo",
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/pauli-measurement-grouping/",
+  "requires": "fourcolors[optimizer,qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python group_by_rule.py",
+    "python fewest_groups.py"
+  ],
+  "billed_s_max": 3
+}

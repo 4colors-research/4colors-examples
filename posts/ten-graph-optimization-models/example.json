@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "ten-graph-optimization-models",
+  "title": "Ten graph optimization models with exact constraints",
+  "summary": "One graph can describe many optimization problems: write the rules as exact rows and check decoded answers against a small exhaustive reference.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/explore/ten-graph-optimization-models/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python ten_graph_models.py"
+  ],
+  "billed_s_max": 10
+}

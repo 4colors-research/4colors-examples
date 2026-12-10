@@ -13,11 +13,13 @@ Rules:
     tutorial    tutorials/<product>/<name>/           <product> is one of its products (the first one);
                                                       <name> is the slug without a leading "<product>-"
                 tutorials/joint/<name>/               for a tutorial that needs two or more products equally
-    post        posts/<yyyy-mm>-<slug>/               "month" is <yyyy-mm>
+    post        posts/<slug>/                         the folder name is the slug (no date); the slug is the
+                                                      post's URL slug; "month" is optional (yyyy-mm if present)
 - A tutorial or quickstart names its docs page (docs_url on the docs site); a tutorial's page is
   tutorials/<slug>/. A post with a post_url links to the 4colors site.
 - A quickstart or tutorial says how to run it ("run": "python script.py", a file in its folder) and the most
-  execution time one run can bill ("billed_s_max", seconds), for tools/live_check.py.
+  execution time one run can bill ("billed_s_max", seconds), for tools/live_check.py. A post may do the same, so
+  live_check.py --posts can run it; a post's "run" may be a list of commands, one per script.
 - Every example folder has a README.md and a tests/ folder with at least one test file.
 """
 from __future__ import annotations
@@ -110,11 +112,10 @@ def check_example(m: dict, known: set, repo: Path) -> List[str]:
         if m.get("docs_url") and m["docs_url"] != f"{DOCS}tutorials/{slug}/":
             errs.append(f"{where}: docs_url must be {DOCS}tutorials/{slug}/")
     elif kind == "post":
-        month = m.get("month", "")
-        if not re.fullmatch(r"20\d\d-[01]\d", month):
-            errs.append(f"{where}: a post needs month yyyy-mm")
-        if len(parts) != 2 or parts[0] != "posts" or parts[1] != f"{month}-{slug}":
-            errs.append(f"{where}: a post lives in posts/<month>-<slug>/ (posts/{month}-{slug}/)")
+        if "month" in m and not re.fullmatch(r"20\d\d-[01]\d", str(m["month"])):
+            errs.append(f"{where}: month, if given, is yyyy-mm")
+        if len(parts) != 2 or parts[0] != "posts" or parts[1] != slug:
+            errs.append(f"{where}: a post lives in posts/<slug>/ (posts/{slug}/)")
         if m.get("post_url") and not m["post_url"].startswith(SITE):
             errs.append(f"{where}: post_url must be on {SITE}")
     if kind in ("quickstart", "tutorial") and not str(m.get("docs_url") or "").startswith(DOCS):
@@ -126,25 +127,29 @@ def check_example(m: dict, known: set, repo: Path) -> List[str]:
         errs.append(f"{path}/: no tests/test_*.py")
     if m.get("notebook") and not (folder / m["notebook"]).is_file():
         errs.append(f"{where}: notebook {m['notebook']!r} is not in the folder")
-    if kind in ("quickstart", "tutorial"):
-        run = str(m.get("run") or "").split()
-        if len(run) < 2 or not (folder / run[1]).is_file():
-            errs.append(f"{where}: run must be the command that runs it, e.g. \"python script.py\" (a file here)")
+    if kind in ("quickstart", "tutorial") or (kind == "post" and "run" in m):
+        cmds = m.get("run") if isinstance(m.get("run"), list) and kind == "post" else [m.get("run")]
+        for cmd in cmds or [None]:
+            run = str(cmd or "").split()
+            if len(run) < 2 or not (folder / run[1]).is_file():
+                errs.append(f"{where}: run must be the command that runs it, e.g. \"python script.py\" (a file "
+                            "here); a post may give a list of them")
         cap = m.get("billed_s_max")
         if not isinstance(cap, (int, float)) or isinstance(cap, bool) or cap <= 0:
             errs.append(f"{where}: billed_s_max must be the most execution time a run can bill, in seconds")
     return errs
 
 
-SIBLING = re.compile(r'\.glob\("\*-([a-z0-9-]+)"\)')
+SIBLING = re.compile(r'\.parents\[1\] / "([a-z0-9-]+)"')
 
 
 def check_post_siblings(repo: Path) -> List[str]:
-    """A post whose code imports from a sibling post (posts/<month>-<sibling>/) needs that sibling here too."""
+    """A post whose code imports from a sibling post (posts/<sibling>/) needs that sibling here too. A post's
+    top-level script reaches a sibling as Path(__file__).resolve().parents[1] / "<sibling>"."""
     errs = []
-    for f in sorted((repo / "posts").glob("*/**/*.py")):
+    for f in sorted((repo / "posts").glob("*/*.py")):
         for sib in set(SIBLING.findall(f.read_text(encoding="utf-8"))):
-            if not list((repo / "posts").glob(f"*-{sib}")):
+            if not (repo / "posts" / sib).is_dir():
                 errs.append(f"{f.relative_to(repo)}: imports from the post '{sib}', which is not in posts/")
     return errs
 

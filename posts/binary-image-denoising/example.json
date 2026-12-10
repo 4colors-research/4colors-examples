@@ -1,0 +1,20 @@
+{
+  "kind": "post",
+  "slug": "binary-image-denoising",
+  "title": "When to use more than a graph cut for binary images",
+  "summary": "A graph cut solves attractive binary image models exactly. Test whether your texture prior preserves that structure before choosing a QUBO solver.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/binary-image-denoising/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python relabel_check.py",
+    "python denoise_stripes.py",
+    "python graph_cut_check.py"
+  ],
+  "billed_s_max": 1
+}

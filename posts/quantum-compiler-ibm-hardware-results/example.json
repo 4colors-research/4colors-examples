@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "quantum-compiler-ibm-hardware-results",
+  "title": "Compiler results on IBM Kingston and IBM Fez",
+  "summary": "Correct-answer rates on IBM Kingston and IBM Fez for the 4colors Quantum Compiler, Qiskit and IBM's AI transpiler, with the conditions of each test.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/quantum-compiler-ibm-hardware-results/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python ibm_hardware_examples.py"
+  ],
+  "billed_s_max": 5
+}

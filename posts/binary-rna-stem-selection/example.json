@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "binary-rna-stem-selection",
+  "title": "RNA folding as a binary stem-selection problem",
+  "summary": "An optimal energy is not necessarily the right RNA structure. Separate the stem-selection search from the model that scores base pairs.",
+  "products": [
+    "qubo"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/binary-rna-stem-selection/",
+  "requires": "fourcolors[optimizer]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python stem_selection.py"
+  ],
+  "billed_s_max": 3
+}

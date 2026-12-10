@@ -76,7 +76,7 @@ def run(src, tmp_path, **kw):
 def test_export_copies_reader_files_and_rewrites_them(src, tmp_path):
     res = run(src, tmp_path)
     out = Path(res["dest"])
-    assert out.name == "2026-11-toy"
+    assert out.name == "toy"
     files = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
     assert files == ["README.md", "example.json", "solve.py", "tests/conftest.py"]
     assert any(NOTES in x for x in res["left_out"]) and any("results.jsonl" in x for x in res["left_out"])
@@ -96,7 +96,7 @@ def test_a_leak_stops_the_export_and_writes_nothing(src, tmp_path):
     (src / "solve.py").write_text(SCRIPT + "KEY = '/ho" + "me/alice/team" + ".key'\n")
     with pytest.raises(ep.ExportError, match="leak check failed"):
         run(src, tmp_path)
-    assert not (tmp_path / "posts" / "2026-11-toy").exists()
+    assert not (tmp_path / "posts" / "toy").exists()
     assert not list((tmp_path / "posts").glob(".export-*"))
 
 
@@ -107,7 +107,7 @@ def test_a_stand_in_solver_stops_the_export(src, tmp_path):
     (src / "solve.py").write_text(SCRIPT + "from internalkit import Off" + "lineQubo\n")
     with pytest.raises(ep.ExportError, match="stand-in-solver"):
         run(src, tmp_path)
-    assert not (tmp_path / "posts" / "2026-11-toy").exists()
+    assert not (tmp_path / "posts" / "toy").exists()
 
 def test_denylist_terms_stop_the_export(src, tmp_path):
     dl = tmp_path / "terms.txt"
@@ -187,7 +187,7 @@ def test_every_path_form_is_resolved_and_helpers_are_copied(tmp_path):
     out = Path(res["dest"])
     run_py = (out / "run.py").read_text()
     assert run_py.count('parents[2] / "shared"') == 2 and "str(HERE)]" in run_py      # list form + os.path form
-    assert 'parents[1].glob("*-other")' in run_py                                    # a sibling post
+    assert 'parents[1] / "other"' in run_py                                    # a sibling post
     assert 'parents[1] / "tests"' in (out / "tests" / "test_run.py").read_text()     # blog tests -> post tests
     assert (out / "tests" / "canned.py").read_text() == "# fixed answers for tests\nimport examplekit\n"
 

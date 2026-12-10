@@ -16,8 +16,8 @@ def make_repo(tmp_path):
     (tmp_path / "README.md").write_text("x\n<!-- gallery:products:start -->\nold\n<!-- gallery:products:end -->\ny\n")
     (tmp_path / "domains" / "README.md").write_text(
         "<!-- gallery:domains:start -->\n<!-- gallery:domains:end -->\n")
-    for path, meta in {"posts/2026-11-a": {"kind": "post", "slug": "a", "title": "A", "products": ["qubo", "compiler"],
-                                            "domains": ["finance"], "level": "beginner", "month": "2026-11",
+    for path, meta in {"posts/a": {"kind": "post", "slug": "a", "title": "A", "products": ["qubo", "compiler"],
+                                            "domains": ["finance"], "level": "beginner",
                                             "post_url": "https://4colors-research.com/blog/a/"},
                        "quickstart/qubo": {"kind": "quickstart", "slug": "quickstart-qubo", "title": "Q",
                                            "products": ["qubo"], "domains": [], "level": "beginner",
@@ -37,9 +37,9 @@ def test_gallery_writes_and_checks(tmp_path):
     assert text.startswith("x\n") and text.endswith("y\n")
     qubo, compiler = text.split("### 4colors Quantum Compiler (preview)")
     assert "### 4colors Optimizer for QUBO" in qubo
-    assert qubo.index("[Q](quickstart/qubo/)") < qubo.index("[A](posts/2026-11-a/)")     # quickstarts first
-    assert "[A](posts/2026-11-a/)" in compiler and "[Q](quickstart/qubo/)" not in compiler  # under both products
+    assert qubo.index("[Q](quickstart/qubo/)") < qubo.index("[A](posts/a/)")     # quickstarts first
+    assert "[A](posts/a/)" in compiler and "[Q](quickstart/qubo/)" not in compiler  # under both products
     assert "Optimizer for QUBO, Quantum Compiler" in qubo
     assert "utm_campaign=a" in text and "utm_campaign=quickstart-qubo" in text
     dom = (repo / "domains" / "README.md").read_text()
-    assert "### finance" in dom and "(../posts/2026-11-a/)" in dom and "### general" in dom
+    assert "### finance" in dom and "(../posts/a/)" in dom and "### general" in dom

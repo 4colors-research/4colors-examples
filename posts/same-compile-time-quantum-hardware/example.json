@@ -1,0 +1,18 @@
+{
+  "kind": "post",
+  "slug": "same-compile-time-quantum-hardware",
+  "title": "Better quantum hardware results with matched compile budgets",
+  "summary": "On IBM hardware, a 16-qubit feature-map mirror returned to its start state almost nine times as often with 4colors as with Qiskit level 3.",
+  "products": [
+    "compiler"
+  ],
+  "domains": [],
+  "level": "intermediate",
+  "post_url": "https://4colors-research.com/insights/same-compile-time-quantum-hardware/",
+  "requires": "fourcolors[qiskit]>=1.0.3",
+  "tests": true,
+  "run": [
+    "python matched_budget_hardware.py"
+  ],
+  "billed_s_max": 4
+}
