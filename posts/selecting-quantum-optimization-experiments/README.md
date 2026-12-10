@@ -34,12 +34,11 @@ Expected output:
 
 Reads the QOBLIB graphs gen200_p0-9_44 and brock400-1, solves each as a penalty model in a 1 s job, counts the
 edges inside the returned set and prints its size. The script reads the two graph files from the current folder;
-fetch them from the [QOBLIB repository](https://github.com/ZIB-AOPT/QOBLIB) (independent set class, data under
-CC BY 4.0) first.
+`fetch_graphs.py` downloads them from the [QOBLIB repository](https://github.com/ZIB-AOPT/QOBLIB) (independent set
+class, data under CC BY 4.0).
 
 ```bash
-curl -LO https://raw.githubusercontent.com/ZIB-AOPT/QOBLIB/main/07-independentset/instances/gen200_p0-9_44.gph
-curl -LO https://raw.githubusercontent.com/ZIB-AOPT/QOBLIB/main/07-independentset/instances/brock400-1.gph
+python fetch_graphs.py      # downloads gen200_p0-9_44.gph and brock400-1.gph from QOBLIB into this folder
 python qoblib_graphs.py
 ```
 

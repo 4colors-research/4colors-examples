@@ -132,9 +132,8 @@ python select_cells.py inspect/<device> --out inspect/<device>/selection.md
 ```
 
 `inspect_cell.py` counts every output with `sbs.py`, classifies its blocks, replays the moves from the initial
-layout, and writes the heat maps and timelines below as SVG, on one shared scale per circuit. `select_cells.py`
+layout, and writes heat maps and timelines as SVG, on one shared scale per circuit. `select_cells.py`
 applies the selection rule and writes which pairings are shown and why the others are left out.
-`bash run_all.sh out/<device> inspect` does both for every circuit.
 
 ### Run the unit tests
 

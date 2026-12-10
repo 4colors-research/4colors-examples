@@ -14,6 +14,7 @@
   "tests": true,
   "run": [
     "python five_cycle.py",
+    "python fetch_graphs.py",
     "python qoblib_graphs.py",
     "python kings_lattice.py"
   ],

@@ -117,3 +117,9 @@ def test_example1_stops_without_a_circuit(canned, offline_ibm, monkeypatch):
     with pytest.raises(SystemExit, match="no circuit: stopped"):
         runpy.run_path(str(HERE / "ibm_hardware_examples.py"), run_name="__main__")
     assert FixedSampler.runs == []
+
+
+def test_equal_extreme_rates_give_z_zero(canned, offline_ibm, monkeypatch, capsys):
+    FixedSampler.jobs = [_mirror_counts([2000, 2000, 2000, 2000])]   # every shot returns: both rates are 1
+    ns, out = _run(monkeypatch, capsys)
+    assert out[3] == "1.0 1.0" and float(out[4]) == 0.0

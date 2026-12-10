@@ -50,7 +50,7 @@ pip install "fourcolors[qiskit]" qiskit-aer qiskit-ibm-runtime qiskit-qasm3-impo
 export FOURCOLORS_KEY_FILE=/path/to/key-file   # the key is read from the file, in the process
 ```
 
-The scripts also import `../../shared/examplekit.py` and the shared QAOA code in `../../qaoa-blog/qaoakit/` (ansatze, the
+The scripts also import `../../shared/examplekit.py` and the shared QAOA code in `../../shared/qaoakit/` (ansatze, the
 equivalence check, both compilers at a matched budget).
 
 #### Step 1: compile once, through the Qiskit plugin
@@ -81,9 +81,7 @@ for values in steps:                                   # values: one float per p
     # or by position: out.assign_parameters(values), in ansatz.parameters order
 ```
 
-#### Step 3: check it
-
-#### Step 4: an OpenQASM text input is bound by name
+#### Step 3: an OpenQASM text input is bound by name
 
 A circuit sent as OpenQASM text comes back with new parameters, and Qiskit sorts them by name (`t0, t1, t10, t11,
 t2, ...`). Bind them by name:
@@ -93,7 +91,7 @@ out = compiler.compile(qasm3_text, targets.from_qiskit(FakeFez()), time_budget_s
 bound = out.assign_parameters({p: values_by_name[p.name] for p in out.parameters})
 ```
 
-(`bind_by_position_ok`). Keep the result of `compile()`: the service does not keep your parameter names.
+Keep the result of `compile()`: the service does not keep your parameter names.
 
 > **Three ways to bind wrong**
 >
@@ -104,7 +102,7 @@ bound = out.assign_parameters({p: values_by_name[p.name] for p in out.parameters
 > 3. **A nonlinear expression.** `a**2` becomes one more generated name in the circuit text (`res.circuit`), so a
 >    positional bind from the text alone raises a length error. `to_qiskit()` on the result still gives your `a`.
 
-#### Step 5: the loop
+#### Step 4: the loop
 
 A COBYLA loop on the Aer estimator (noiseless, exact expectation) for QAOA p = 2 on a 12-node 3-regular graph, four
 ways: compiled once by 4colors, compiled once by Qiskit, compiled at every step by 4colors, and compiled at every

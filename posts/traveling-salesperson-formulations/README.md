@@ -93,9 +93,7 @@ The 2n "exactly one" rules go in one of two ways:
 
 These come from the formula (`tsp.model_size`), which the tests check against the built model.
 
-### Step 2: one instance by hand
-
-### Step 3: the sweep
+### Step 2: the sweep
 
 ```bash
 python solve_tsp.py --out runs/tsp --sizes 5 6 8 10 12 15 20 30 --time-limit 5 --seeds 1 2 3

@@ -93,7 +93,7 @@ The scripts import `../../shared/examplekit.py` and `../../shared/circuitkit.py`
 python solve.py --out runs/small --kind binary --sizes 12 16 20 --time-limit 1 --seeds 1
 ```
 
-For each instance, `solve.py` sends the model, recounts the color changes from the returned 0/1 answer (never
+For each instance, `solve.py` sends the model, recounts the color changes from the returned 0/1 answer.
 
 The exact optimum comes from `ps.brute_force`, which enumerates every coloring with car 0 white (flipping every
 car gives the same count); it is fine up to about 22 cars.

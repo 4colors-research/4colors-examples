@@ -1,6 +1,7 @@
 """The post's three scripts end to end on FIXED, hand-written answers (the `canned` fixture). Nothing is solved:
 each test chooses the 0/1 answer the script receives and checks what the script builds and prints."""
 import os
+from pathlib import Path
 import runpy
 
 import pytest
@@ -97,3 +98,21 @@ def test_kings_lattice_no_answer_raises(canned, capsys):
     canned.solution = lambda call: None
     with pytest.raises(RuntimeError, match="No solution"):
         run("kings_lattice.py", capsys)
+
+
+def test_fetch_graphs_writes_both_files_and_skips_existing(tmp_path, capsys):
+    import io
+    import runpy
+
+    ns = runpy.run_path(str(Path(__file__).resolve().parents[1] / "fetch_graphs.py"), run_name="fetch")
+    asked = []
+
+    def opener(url, timeout=None):                     # a fixed, hand-written file body; no network
+        asked.append(url)
+        return io.BytesIO(b"p edge 2 1\ne 1 2\n")
+
+    (tmp_path / "brock400-1.gph").write_text("already\n")
+    ns["fetch"](tmp_path, opener=opener)
+    assert asked == [ns["BASE"] + "gen200_p0-9_44.gph"]
+    assert (tmp_path / "gen200_p0-9_44.gph").read_bytes() == b"p edge 2 1\ne 1 2\n"
+    assert (tmp_path / "brock400-1.gph").read_text() == "already\n"

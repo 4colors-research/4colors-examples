@@ -67,6 +67,7 @@ counts = [pub.join_data().get_counts() for pub in job.result()]
 k_q = sum(counts[i].get(pubs[0][1], 0) for i in (0, 2))
 k_o = sum(counts[i].get(pubs[1][1], 0) for i in (1, 3))
 p_q, p_o = k_q / 4000, k_o / 4000
-z = (p_o - p_q) / math.sqrt((p_q * (1 - p_q) + p_o * (1 - p_o)) / 4000)
+se = math.sqrt((p_q * (1 - p_q) + p_o * (1 - p_o)) / 4000)
+z = (p_o - p_q) / se if se else 0.0  # both rates 0 or both 1: no difference to measure
 print(p_q, p_o)  # mirror return rate: Qiskit level 3, 4colors
 print(z)         # the difference in standard errors; we report 3 or more

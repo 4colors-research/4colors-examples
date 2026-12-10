@@ -90,7 +90,7 @@ pip install "fourcolors[optimizer]" matplotlib
 export FOURCOLORS_KEY_FILE=/path/to/key-file   # or FOURCOLORS_API_KEY=<your trial key>
 ```
 
-What this post bills if you run Step 2 as shown: one 10 s day-0 job plus 6 days x 3 seeds x 2 arms x 3 s, at most
+What Step 2 bills if you run it as shown: one 10 s day-0 job plus 6 days x 3 seeds x 2 arms x 3 s, at most
 118 search-seconds.
 
 ### Step 1: the warm start in two lines
@@ -115,7 +115,6 @@ Day 0 is solved once, cold. On days 1 to 6, each seed runs a cold job and a warm
 best cut of the day becomes tomorrow's warm start. Each day prints `day 3: best cut 78012 over 6 job(s)`.
 
 The script also records a `carry_over` row per day: yesterday's answer scored on today's weights, before any search.
-That is the number in the first line of this post.
 
 ### Step 3: time to quality, from the trajectory
 

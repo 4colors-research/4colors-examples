@@ -66,7 +66,7 @@ These scripts come from an earlier version of the post and still run; they group
 1. Install the client and point it at the key:
 
 ```bash
-pip install "fourcolors[optimizer,quantum]" qiskit qiskit-ibm-runtime matplotlib
+pip install "fourcolors[optimizer,qiskit]" qiskit qiskit-ibm-runtime matplotlib
 export FOURCOLORS_KEY_FILE=/path/to/key-file   # or FOURCOLORS_API_KEY=<your trial key>
 ```
 
