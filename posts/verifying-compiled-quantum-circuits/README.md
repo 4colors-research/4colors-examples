@@ -48,9 +48,9 @@ Expected output:
 ```text
 verified
 the equivalence check proved the output equivalent to the input
-[65, 67, 77, 64, 86, 85, 66, 84]
-[67, 65, 64, 77, 86, 85, 66, 84]
-39
+[38, 50, 28, 29, 26, 27, 49, 25]
+[49, 38, 29, 28, 27, 26, 50, 25]
+52
 ```
 
 ### 3. Check the returned circuit yourself

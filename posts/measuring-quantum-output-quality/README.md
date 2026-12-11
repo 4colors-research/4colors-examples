@@ -34,12 +34,12 @@ Expected output:
 pending
 {'110': 1000}
 1.0
-1.7010409319773316
+1.2665295400074683
 2
 2
-1.555
-0
-pending
+1.11
+6
+12
 ```
 
 ### 2. Score the shots with an interval

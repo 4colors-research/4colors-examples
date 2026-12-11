@@ -30,12 +30,12 @@ Expected output:
 ```text
 1.9635912822928634
 0.9732655708613275
-exact 356
-exact 356
-exact pending
+exact 359
+exact 359
+exact unverified
 truncated 179
 truncated 179
-truncated pending
+truncated unverified
 ```
 
 ### 2. Compare truncation with the compiler's approximation

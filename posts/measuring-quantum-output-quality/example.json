@@ -2,7 +2,7 @@
   "kind": "post",
   "slug": "measuring-quantum-output-quality",
   "title": "How to measure whether a quantum circuit returns useful answers",
-  "summary": "On IBM Kingston, a 48-qubit Bernstein-Vazirani circuit returned the right string at rates of 14.2% for 4colors and 4.6% for Qiskit.",
+  "summary": "On IBM Kingston, a 48-qubit Bernstein-Vazirani circuit returned the right string at rates of 14.27% for 4colors and 4.6% for Qiskit.",
   "products": [
     "compiler"
   ],
