@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build your own family report
 
 Compiles three path circuits and three star circuits (6, 8 and 10 qubits) with a 5 s budget each, and with Qiskit level 3 on your machine for the same 156-qubit heavy-hex device. For each family it prints the native two-qubit counts of both compilers, the median of the per-circuit ratios and the ratio of totals.
@@ -25,7 +27,14 @@ python family_report.py
 
 Expected output:
 
-<!-- live-output: family_report.py -->
+```text
+path [10, 14, 18] [10, 14, 18]
+1.0
+1.0
+star [12, 17, 22] [16, 26, 29]
+0.75
+0.7183098591549296
+```
 
 ## Run the unit tests
 

@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Choose a check that can see the fault
 
 Plain Qiskit, no compile: compares the Toffoli with Qiskit's relative-phase Toffoli, and a five-qubit QFT with one
@@ -26,7 +28,10 @@ python fault_checks.py
 
 Expected output:
 
-<!-- live-output: fault_checks.py -->
+```text
+(False, True, 0.5)
+(False, True, 0.9964)
+```
 
 ### 2. Read the returned label
 
@@ -40,7 +45,13 @@ python read_label.py
 
 Expected output:
 
-<!-- live-output: read_label.py -->
+```text
+verified
+the equivalence check proved the output equivalent to the input
+[65, 67, 77, 64, 86, 85, 66, 84]
+[67, 65, 64, 77, 86, 85, 66, 84]
+39
+```
 
 ### 3. Check the returned circuit yourself
 
@@ -54,7 +65,10 @@ python check_it_yourself.py
 
 Expected output:
 
-<!-- live-output: check_it_yourself.py -->
+```text
+1.0
+1.0
+```
 
 ### 4. Read metrics and verification together
 
@@ -67,7 +81,15 @@ python metrics_and_verification.py
 
 Expected output:
 
-<!-- live-output: metrics_and_verification.py -->
+```text
+exact 26 21
+exact verified
+exact exact
+per_block 26 21
+per_block verified
+per_block exact
+False
+```
 
 ### 5. Check a large parameterized circuit at Clifford angles
 
@@ -80,7 +102,12 @@ python clifford_check.py
 
 Expected output:
 
-<!-- live-output: clifford_check.py -->
+```text
+['beta[0]', 'beta[1]', 'gamma[0]', 'gamma[1]']
+unverified
+The compiled circuit acts on 60 qubits; the exact check covers up to 10
+[True, True, True]
+```
 
 ## Run the unit tests
 

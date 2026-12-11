@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile the comparison yourself
 
 Builds the line, ring, 4x4 grid, degree-3 tree and heavy-hex cell as coupler lists, and the three circuits, and
@@ -27,7 +29,38 @@ python compare_graphs.py
 
 Expected output:
 
-<!-- live-output: compare_graphs.py -->
+```text
+Ising line 86
+Ising line 14
+Ising ring 71
+Ising ring 17
+Ising grid 48
+Ising grid 12
+Ising tree 82
+Ising tree 23
+Ising cell 61
+Ising cell 14
+QAOA line 116
+QAOA line 27
+QAOA ring 83
+QAOA ring 18
+QAOA grid 61
+QAOA grid 14
+QAOA tree 99
+QAOA tree 29
+QAOA cell 82
+QAOA cell 19
+QFT line 345
+QFT line 85
+QFT ring 344
+QFT ring 116
+QFT grid 328
+QFT grid 108
+QFT tree 422
+QFT tree 208
+QFT cell 362
+QFT cell 183
+```
 
 ### 2. Read a compile against its graph
 
@@ -40,7 +73,14 @@ python read_compile.py
 
 Expected output:
 
-<!-- live-output: read_compile.py -->
+```text
+48
+86
+10
+[9, 8, 2, 1, 14, 7, 6, 0, 13, 12, 5, 4, 15, 11, 10, 3]
+True
+True
+```
 
 ## Run the unit tests
 

@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. The visit rules as exact rows
 
 Builds the four-city position model with one exact row per city and per position, and asks the service for a 1 s search. It decodes the tour, recomputes its length with the closing arc, and prints beside it the shortest tour length, found by enumeration.
@@ -25,7 +27,12 @@ python tsp_exact_rows.py
 
 Expected output:
 
-<!-- live-output: tsp_exact_rows.py -->
+```text
+{'m': 8, 'feasible': True, 'rows_checked': 8, 'rows_violated': 0}
+True [3, 0, 1, 2]
+13 13
+13
+```
 
 ### 2. The same tour with penalties
 
@@ -37,7 +44,10 @@ python tsp_penalties.py
 
 Expected output:
 
-<!-- live-output: tsp_penalties.py -->
+```text
+[3, 0, 1, 2]
+13 13
+```
 
 ## Run the unit tests
 

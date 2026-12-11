@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Color the graph with exact constraints
 
 Builds the coloring model for both compatibility rules (three groups qubit-wise, two groups general) and solves each for 1 s. It prints the service's row check, the same check on your machine, the group of each string and a check on the strings themselves.
@@ -25,7 +27,16 @@ python group_by_rule.py
 
 Expected output:
 
-<!-- live-output: group_by_rule.py -->
+```text
+{'m': 26, 'feasible': True, 'rows_checked': 26, 'rows_violated': 0}
+True
+{'XX': 0, 'ZZ': 1, 'YY': 2, 'ZI': 1, 'IZ': 1}
+True
+{'m': 13, 'feasible': True, 'rows_checked': 13, 'rows_violated': 0}
+True
+{'XX': 0, 'ZZ': 0, 'YY': 0, 'ZI': 1, 'IZ': 1}
+True
+```
 
 ### 2. Find the fewest groups
 
@@ -37,7 +48,11 @@ python fewest_groups.py
 
 Expected output:
 
-<!-- live-output: fewest_groups.py -->
+```text
+3
+True
+no_feasible_found
+```
 
 ## Run the unit tests
 

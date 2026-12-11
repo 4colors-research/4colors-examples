@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Stem selection: exact rows, then the penalty form in both conventions
 
 The post's two code blocks are fragments of one program (step 2 reuses the stems, coefficients and `coupling` from step 1), so they sit in one script, verbatim and in post order. It builds one binary variable per stem, sends the shared-base rule as exact rows and checks the answer locally with `model.feasible`, then solves the penalty form under the code and printed coupling conventions, asserts that no base is used twice, and prints each prediction's F1 against the reference pairs.
@@ -25,7 +27,17 @@ python stem_selection.py
 
 Expected output:
 
-<!-- live-output: stem_selection.py -->
+```text
+finished
+[1, 2]
+-28
+{'m': 9, 'feasible': True, 'rows_checked': 9, 'rows_violated': 0}
+True
+code [1, 2] -28
+0.0
+printed [0] -25
+1.0
+```
 
 ## Run the unit tests
 

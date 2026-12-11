@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Set up once, then the ten models
 
 Every model in the post uses the setup block (the graph and the `solve` and `enumerate_optimum` helpers), and balanced bisection reuses the Max-Cut block's `cut` and `degree`, so all eleven post blocks are in one script, in post order. For each of the ten models it prints a check made on the graph, the score recounted from the decoded answer next to `result.objective`, and, where the model has one variable per vertex, the exact model value.
@@ -25,7 +27,32 @@ python ten_graph_models.py
 
 Expected output:
 
-<!-- live-output: ten_graph_models.py -->
+```text
+12 19
+17 17
+17
+True
+5 5
+5
+True
+5 5 5
+True
+7 7 7
+True
+2 2 2
+True
+4 4 4
+True
+0 0
+True
+18 18
+True
+True
+4 4
+True [9, 2, 0, 5, 7]
+9 9
+9
+```
 
 ## Run the unit tests
 

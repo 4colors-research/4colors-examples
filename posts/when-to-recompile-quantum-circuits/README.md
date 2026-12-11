@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Keep the input, the target and the result together
 
 Compiles the four-qubit cycle for the six-qubit ring with a 1 s budget and writes `ring-compile.json` (input,
@@ -27,7 +29,10 @@ python compile_ring.py
 
 Expected output:
 
-<!-- live-output: compile_ring.py -->
+```text
+8
+[0, 5, 4, 1]
+```
 
 ### 2. Test whether the old circuit still runs
 
@@ -41,7 +46,12 @@ python recompile_failed_coupler.py
 
 Expected output:
 
-<!-- live-output: recompile_failed_coupler.py -->
+```text
+False
+True
+8
+[4, 3, 2, 1]
+```
 
 ## Run the unit tests
 

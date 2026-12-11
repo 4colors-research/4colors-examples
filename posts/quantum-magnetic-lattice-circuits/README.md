@@ -18,6 +18,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile one time step, then budgets and repeated runs
 
 The post's two Reproduce steps are one program (step 2 reuses step 1's `circuit` and `target`), so they are one
@@ -31,7 +33,22 @@ python lattice_depth.py
 
 Expected output:
 
-<!-- live-output: lattice_depth.py -->
+```text
+finished
+428
+45
+45
+pending
+1 42 45
+1 43 56
+1 44 55
+3 42 45
+3 43 64
+3 44 60
+8 42 58
+8 43 64
+8 44 55
+```
 
 ## Run the unit tests
 

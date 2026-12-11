@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build the model, solve a 100-car sequence and compare with greedy
 
 The post's three steps are one program, so they are in one script (post blocks 1 to 3, in order). It builds the model for ABACBC and checks its energy against a direct count on all eight assignments, sends a random 100-car sequence to the service with a 1 s time limit, recounts the color changes from the decoded colors, and checks both the solver's plan and the greedy plan car by car.
@@ -25,7 +27,16 @@ python paint_shop_qubo.py
 
 Expected output:
 
-<!-- live-output: paint_shop_qubo.py -->
+```text
+2
+['001110', '011100', '100011', '110001']
+finished
+31
+31
+1.0
+47
+31
+```
 
 ## Run the unit tests
 

@@ -18,6 +18,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. The logical layer and a restoring swap network
 
 Builds the layer twice, as plain rotations and as a line swap network that restores the original order, checks that
@@ -30,7 +32,16 @@ python restoring_swap_network.py
 
 Expected output:
 
-<!-- live-output: restoring_swap_network.py -->
+```text
+True
+True
+direct 24
+direct 19
+direct pending
+swap network 24
+swap network 19
+swap network pending
+```
 
 ### 2. Leave the order reversed
 
@@ -43,7 +54,13 @@ python reversed_swap_network.py
 
 Expected output:
 
-<!-- live-output: reversed_swap_network.py -->
+```text
+[4, 3, 2, 1, 0]
+True
+24
+[47, 37, 45, 46, 44]
+pending
+```
 
 ### 3. Measure what dropping an edge costs
 
@@ -57,7 +74,14 @@ python dropped_edge_cost.py
 
 Expected output:
 
-<!-- live-output: dropped_edge_cost.py -->
+```text
+5 7 3
+True
+full graph 9
+full graph 9
+native subgraph 6
+native subgraph 4
+```
 
 ## Run the unit tests
 

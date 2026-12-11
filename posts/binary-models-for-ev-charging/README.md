@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build and check a small site
 
 Turns four candidate charging sessions into binary variables with their values in the objective, adds one row per vehicle, a site power row per slot and connector rows, and asks the service for the most valuable schedule. It then rebuilds the power trace from the chosen sessions and checks the cap, the one-session-per-vehicle rule and the connector rule.
@@ -25,7 +27,15 @@ python small_site.py
 
 Expected output:
 
-<!-- live-output: small_site.py -->
+```text
+finished
+[('A', 'C1'), ('C', 'C1')]
+14
+[4, 4, 4]
+True
+True
+{'m': 6, 'feasible': True, 'rows_checked': 6, 'rows_violated': 0}
+```
 
 ### 2. Choose the operating objective: vehicles that must charge
 
@@ -37,7 +47,10 @@ python must_charge.py
 
 Expected output:
 
-<!-- live-output: must_charge.py -->
+```text
+('finished', [('A', 'C2'), ('B', 'C2')], 13, True)
+('finished', 'no_feasible_found')
+```
 
 ## Run the unit tests
 

@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build the circuit, run the budget ladder and watch one job improve
 
 The post's three code blocks are fragments of one program (each continues from the one before), so they are kept
@@ -30,7 +32,49 @@ python grover_budget_ladder.py
 
 Expected output:
 
-<!-- live-output: grover_budget_ladder.py -->
+```text
+17
+10128
+14.656947232084349
+1 1
+9393
+9393
+True
+pending
+1 2
+5234
+5234
+True
+pending
+1 3
+5234
+5234
+True
+pending
+1 42
+5234
+5234
+True
+pending
+1.8 1
+5234
+5234
+True
+pending
+1.8 2
+5234
+5234
+True
+pending
+1.8 3
+5234
+5234
+True
+pending
+1.8 42
+5234
+... (25 more lines)
+```
 
 ## Run the unit tests
 

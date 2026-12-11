@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile, check the bit order, compile in the same time, build a mirror test
 
 Compiles a 3-bit Bernstein-Vazirani circuit hiding `110` with a 1 s budget and prints its two-qubit count, depth, initial layout and verification label. It then checks the bit order on an ideal local simulation, times a Qiskit level 3 compile for a 57-qubit heavy-hex stand-in device and gives the Compiler the same time (at least 1 s), and compiles a 4-qubit mirror circuit. The post shows this code as four blocks of one session (steps 1 to 4); they are kept in one script, in post order, each marked `# --- post block <k> ---`.
@@ -25,7 +27,20 @@ python compile_and_mirror.py
 
 Expected output:
 
-<!-- live-output: compile_and_mirror.py -->
+```text
+2
+8
+[3, 0, 2, 1]
+pending
+{'110': 1000}
+1.0
+1.7010409319773316
+2
+2
+1.555
+0
+pending
+```
 
 ### 2. Score the shots with an interval
 
@@ -37,7 +52,10 @@ python wilson_interval.py
 
 Expected output:
 
-<!-- live-output: wilson_interval.py -->
+```text
+4colors 0.14275 0.1322515920928053 0.1539339553074714
+Qiskit level 3 0.0455 0.039466146317972656 0.05240601965382802
+```
 
 ## Run the unit tests
 

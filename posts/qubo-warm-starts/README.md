@@ -18,6 +18,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Re-score the old answer and start the search from it
 
 Builds a four-vertex weighted Max-Cut, scores yesterday's cut on today's weights, and asks the service for the best
@@ -30,7 +32,12 @@ python rescore_warm_start.py
 
 Expected output:
 
-<!-- live-output: rescore_warm_start.py -->
+```text
+10
+10
+10
+0
+```
 
 ### 2. Put the cost of change into the objective
 
@@ -44,7 +51,11 @@ python rebalance_with_cost.py
 
 Expected output:
 
-<!-- live-output: rebalance_with_cost.py -->
+```text
+[0, 1]
+14
+True
+```
 
 ### 3. Compare a fresh and a warm search on one change
 
@@ -58,7 +69,12 @@ python warm_vs_fresh_round.py
 
 Expected output:
 
-<!-- live-output: warm_vs_fresh_round.py -->
+```text
+15468
+15477
+15479
+7
+```
 
 ## Run the unit tests
 

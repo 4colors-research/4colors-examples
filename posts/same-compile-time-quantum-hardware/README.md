@@ -36,7 +36,7 @@ python matched_budget_hardware.py
 
 Expected output:
 
-<!-- live-output: matched_budget_hardware.py -->
+This script needs an IBM Quantum account and QPU time, so no output is shown here: what it prints depends on the device and on the day's calibration. The post shows the results of our runs.
 
 ## Run the unit tests
 

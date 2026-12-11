@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Check whether a relabeling removes the repulsive pairs
 
 Rebuilds the pair signs of the 512 × 512 striped model and counts its neighbor pairs, repulsive pairs and frustrated 2 × 2 squares, before and after flipping every other column of the striped block. Plain Python; it calls nothing.
@@ -25,7 +27,11 @@ python relabel_check.py
 
 Expected output:
 
-<!-- live-output: relabel_check.py -->
+```text
+523264
+(34176, 356)
+(564, 356)
+```
 
 ### 2. Solve the model as a QUBO
 
@@ -37,7 +43,12 @@ python denoise_stripes.py
 
 Expected output:
 
-<!-- live-output: denoise_stripes.py -->
+```text
+992
+-744
+0.099609375
+0.00390625
+```
 
 ### 3. Check against a graph cut on the smooth model
 
@@ -49,7 +60,11 @@ python graph_cut_check.py
 
 Expected output:
 
-<!-- live-output: graph_cut_check.py -->
+```text
+19768
+True
+0.118408203125
+```
 
 ## Run the unit tests
 

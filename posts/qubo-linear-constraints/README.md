@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Knapsack capacity as a row
 
 Builds a four-item knapsack with a linear objective and one capacity row, asks the service for 1 s, and rescores the chosen items with your own weights and values to check the limit.
@@ -25,7 +27,13 @@ python knapsack_row.py
 
 Expected output:
 
-<!-- live-output: knapsack_row.py -->
+```text
+finished
+[0, 1, 2]
+18
+True
+{'m': 1, 'feasible': True, 'rows_checked': 1, 'rows_violated': 0}
+```
 
 ### 2. Knapsack capacity as a squared penalty
 
@@ -37,7 +45,12 @@ python knapsack_penalty.py
 
 Expected output:
 
-<!-- live-output: knapsack_penalty.py -->
+```text
+8 28
+[0, 1, 2]
+True
+18
+```
 
 ### 3. Portfolio cardinality
 
@@ -49,7 +62,13 @@ python portfolio_cardinality.py
 
 Expected output:
 
-<!-- live-output: portfolio_cardinality.py -->
+```text
+[2, 5, 7]
+True
+-0.02337777777777778
+[2, 5, 7]
+True
+```
 
 ### 4. Balanced partitioning
 
@@ -61,7 +80,12 @@ python balanced_partition.py
 
 Expected output:
 
-<!-- live-output: balanced_partition.py -->
+```text
+1740
+404550
+450
+30
+```
 
 ### 5. Aircraft loading
 
@@ -73,7 +97,12 @@ python aircraft_loading.py
 
 Expected output:
 
-<!-- live-output: aircraft_loading.py -->
+```text
+[(0, -4), (1, -6), (3, 2), (5, -2), (7, 4), (8, 6)]
+10400
+800
+True
+```
 
 ## Run the unit tests
 

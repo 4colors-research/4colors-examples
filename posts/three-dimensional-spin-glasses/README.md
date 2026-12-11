@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Run several jobs on one disorder sample, and read what a running job reports
 
 Builds the 20 × 20 × 20 lattice of disorder sample 1, runs five independent 1 s jobs and rescores each answer from the couplings, then runs one 3 s job and prints its trajectory, energy per spin, and billed seconds. This script holds two consecutive post blocks (marked `# --- post block <k> ---`), because the second uses the lattice the first builds.
@@ -25,7 +27,21 @@ python repeated_jobs.py
 
 Expected output:
 
-<!-- live-output: repeated_jobs.py -->
+```text
+1 -13746 True
+2 -13738 True
+3 -13712 True
+4 -13734 True
+5 -13758 True
+-13758
+0.018333 -1.3395
+0.521385 -1.7145
+1.265201 -1.71575
+2.37025 -1.71675
+3.013843 -1.7185
+True
+3.0
+```
 
 ### 2. Scaling up to a million spins
 
@@ -37,7 +53,12 @@ python million_spins.py
 
 Expected output:
 
-<!-- live-output: million_spins.py -->
+```text
+4cb833f44fab7ec64a2b69fda0ba7de456f2bdd963eacb3c3ee6f00de52d3844
+1 -1.762054 True
+2 -1.762598 True
+3 -1.762806 True
+```
 
 ## Run the unit tests
 

@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile a packing and check its deepest circuit
 
 Builds two 8-qubit circuits from chains of ZZZZ rotations and compiles each with the depth objective and a 10 s budget. It checks every two-qubit gate of the returned circuit against the target's couplers, prints the reported and the locally recounted two-qubit depth and the verification label, and then whether the deepest circuit fits the 300-layer limit.
@@ -25,7 +27,14 @@ python compile_packing.py
 
 Expected output:
 
-<!-- live-output: compile_packing.py -->
+```text
+16 16
+pending
+6 6
+pending
+16
+True
+```
 
 ### 2. Compare with an equal-time Qiskit baseline
 
@@ -37,7 +46,11 @@ python qiskit_baseline.py
 
 Expected output:
 
-<!-- live-output: qiskit_baseline.py -->
+```text
+224
+16
+16
+```
 
 ### 3. Search for the longest prefix that fits
 
@@ -49,7 +62,17 @@ python prefix_search.py
 
 Expected output:
 
-<!-- live-output: prefix_search.py -->
+```text
+1 6
+2 6
+3 11
+4 11
+5 21
+6 22
+7 30
+8 30
+8
+```
 
 ## Run the unit tests
 

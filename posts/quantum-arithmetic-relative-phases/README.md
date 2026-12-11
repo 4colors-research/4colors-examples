@@ -18,6 +18,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Check phases on a superposition
 
 Builds a four-qubit block that computes a conjunction onto a helper, uses it, and uncomputes it, with exact and
@@ -30,7 +32,10 @@ python phase_block_check.py
 
 Expected output:
 
-<!-- live-output: phase_block_check.py -->
+```text
+True 1.0
+False 0.5
+```
 
 ### 2. Two adders, two outcomes
 
@@ -44,7 +49,11 @@ python adder_phase_check.py
 
 Expected output:
 
-<!-- live-output: adder_phase_check.py -->
+```text
+Cuccaro, 2 bits True 1.0
+Cuccaro, 3 bits True 1.0
+Vedral-Barenco-Ekert, 2 bits True 0.559017
+```
 
 ### 3. Compile an arithmetic block
 
@@ -58,7 +67,16 @@ python compile_adder.py
 
 Expected output:
 
-<!-- live-output: compile_adder.py -->
+```text
+exact Toffolis
+33
+30
+verified the equivalence check proved the output equivalent to the input
+relative-phase Toffolis
+28
+27
+verified the equivalence check proved the output equivalent to the input
+```
 
 ## Run the unit tests
 

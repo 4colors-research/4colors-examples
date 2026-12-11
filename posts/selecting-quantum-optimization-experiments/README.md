@@ -17,6 +17,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Solve and check a small graph
 
 Builds the five-cycle with one exact row per edge, asks the service for the largest independent set in a 1 s job,
@@ -28,7 +30,13 @@ python five_cycle.py
 
 Expected output:
 
-<!-- live-output: five_cycle.py -->
+```text
+finished
+[1, 3]
+2
+True
+{'m': 5, 'feasible': True, 'rows_checked': 5, 'rows_violated': 0}
+```
 
 ### 2. Compare with the published showcase
 
@@ -44,7 +52,14 @@ python qoblib_graphs.py
 
 Expected output:
 
-<!-- live-output: qoblib_graphs.py -->
+```text
+gen200_p0-9_44 200 1990
+0
+44
+brock400-1 400 20077
+0
+25
+```
 
 ### 3. Bound the optimum when no proof is in reach
 
@@ -57,7 +72,13 @@ python kings_lattice.py
 
 Expected output:
 
-<!-- live-output: kings_lattice.py -->
+```text
+20
+True
+4
+4
+True
+```
 
 ## Run the unit tests
 

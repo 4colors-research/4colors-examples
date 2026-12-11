@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile for each objective, compare the candidates, relate them to the device
 
 The post's three code blocks are fragments of one program (the second and third continue from the first), so they
@@ -30,7 +32,19 @@ python count_vs_depth.py
 
 Expected output:
 
-<!-- live-output: count_vs_depth.py -->
+```text
+78 80
+22 18
+65 58
+count (78, 22, 49, True)
+count unverified
+count equivalent on 16 random input states (not a proof)
+depth (80, 18, 41, True)
+depth unverified
+depth equivalent on 16 random input states (not a proof)
+78 78
+0.12956920061794786 0.19150750557178797
+```
 
 ## Run the unit tests
 

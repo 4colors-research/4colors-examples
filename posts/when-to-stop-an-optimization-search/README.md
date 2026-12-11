@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Stop at a target
 
 Submits a two-variable model with a 10 s time limit, reads each new best answer as it arrives, and stops the job once the energy meets the target. It then recomputes the energy of the answer on your machine and prints the seconds billed.
@@ -25,7 +27,13 @@ python stop_at_target.py
 
 Expected output:
 
-<!-- live-output: stop_at_target.py -->
+```text
+running -1
+stopped
+-1
+True
+0.16
+```
 
 ### 2. Stop at a deadline, with a fallback
 
@@ -37,7 +45,11 @@ python stop_at_deadline.py
 
 Expected output:
 
-<!-- live-output: stop_at_deadline.py -->
+```text
+stopped
+[0, 1]
+10.01
+```
 
 ### 3. Test a patience rule before you deploy it
 
@@ -49,7 +61,17 @@ python replay_patience.py
 
 Expected output:
 
-<!-- live-output: replay_patience.py -->
+```text
+0 finished
+2.521563
+-1782 -1782
+1 finished
+2.521702
+-1778 -1778
+2 finished
+2.521653
+-1790 -1790
+```
 
 ## Run the unit tests
 

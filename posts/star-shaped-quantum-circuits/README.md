@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile the oracle, check the route and build the Qiskit reference
 
 Step two continues from step one, so both post blocks are in one script, in post order. It compiles the oracle for a bundled heavy-hex design with a 10 s budget, prints the two-qubit gates per input CNOT and where the target ended, then runs the three checks and one Qiskit level 3 run on the same working couplers.
@@ -25,7 +27,17 @@ python bv_oracle_route.py
 
 Expected output:
 
-<!-- live-output: bv_oracle_route.py -->
+```text
+48
+79
+1.6458333333333333
+7
+pending
+True
+True
+True
+237
+```
 
 ## Run the unit tests
 

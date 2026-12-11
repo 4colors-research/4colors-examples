@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build the model and score it yourself
 
 Builds a 100 × 100 toroidal grid with ±1 weights, solves it as an Ising model in three 10 s jobs with seeds 1 to 3, and scores each answer from the original weights. It prints each cut, the median and range, and any failed jobs apart.
@@ -25,7 +27,13 @@ python toroidal_maxcut.py
 
 Expected output:
 
-<!-- live-output: toroidal_maxcut.py -->
+```text
+1 6960 True
+2 6960 True
+3 6956 True
+6960 6956 6960
+[]
+```
 
 ### 2. Hold the model fixed when you compare formulations
 
@@ -37,7 +45,14 @@ python balanced_maxcut.py
 
 Expected output:
 
-<!-- live-output: balanced_maxcut.py -->
+```text
+exact row 1 668 True
+exact row 2 670 True
+exact row 3 668 True
+penalty 1 668 True
+penalty 2 670 True
+penalty 3 668 True
+```
 
 ## Run the unit tests
 

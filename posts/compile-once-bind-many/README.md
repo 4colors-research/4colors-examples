@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile once and bind many, then bind first
 
 Steps three and five continue from step two, so the three post blocks are in one script, in post order. It compiles the 16-qubit circuit once for a bundled heavy-hex design with a 10 s budget and binds your own `Parameter` objects to one point; then it compiles the circuit bound to special angles (cost angles pi, mixer angles zero) and at three random points, each with a 1 s budget, and prints each count next to the symbolic one.
@@ -25,7 +27,28 @@ python compile_once_bind_first.py
 
 Expected output:
 
-<!-- live-output: compile_once_bind_first.py -->
+```text
+['b0', 'b1', 'g0', 'g1']
+189
+189
+0
+0
+0
+3
+189
+173
+189
+147
+1
+174
+189
+147
+2
+181
+189
+151
+3
+```
 
 ## Run the unit tests
 

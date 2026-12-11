@@ -17,6 +17,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. N-queens: solve the model and check the board
 
 Builds the eight-queens model (64 variables, a zero objective, one exact row per board row and column, an
@@ -29,7 +31,12 @@ python n_queens.py
 
 Expected output:
 
-<!-- live-output: n_queens.py -->
+```text
+finished
+{'m': 46, 'feasible': True, 'rows_checked': 46, 'rows_violated': 0}
+[(0, 1), (1, 3), (2, 5), (3, 7), (4, 2), (5, 0), (6, 6), (7, 4)]
+True
+```
 
 ### 2. Sudoku: eliminate impossible choices first
 
@@ -43,7 +50,20 @@ python sudoku.py
 
 Expected output:
 
-<!-- live-output: sudoku.py -->
+```text
+153 204
+finished
+534678912
+672195348
+198342567
+859761423
+426853791
+713924856
+961537284
+287419635
+345286179
+True
+```
 
 ### 3. Map coloring: forbid conflicts or minimize them
 
@@ -57,7 +77,11 @@ python map_coloring.py
 
 Expected output:
 
-<!-- live-output: map_coloring.py -->
+```text
+('finished', 0)
+('finished', 2)
+('finished', 'no_feasible_found')
+```
 
 ## Run the unit tests
 

@@ -18,6 +18,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Compile and read the result, follow your qubits, read the verification label
 
 The post's first three snippets are one program, so they are one script, in post order. It compiles a five-qubit
@@ -31,7 +33,17 @@ python read_result.py
 
 Expected output:
 
-<!-- live-output: read_result.py -->
+```text
+4
+4
+[4, 3, 2, 1, 0]
+[4, 3, 2, 1, 0]
+pending
+OrderedDict([('rz', 12), ('sx', 9), ('cz', 4), ('x', 3)])
+[0, 4]
+[0, 4]
+verified the equivalence check proved the output equivalent to the input
+```
 
 ### 2. Inspect one block
 
@@ -44,7 +56,39 @@ python parity_block.py
 
 Expected output:
 
-<!-- live-output: parity_block.py -->
+```text
+8
+[0, 2, 3, 1]
+[0, 2, 3, 1]
+global phase: 7π/4
+   ┌───────┐                                                          »
+0 ─┤ Rz(π) ├───────────■──────────────────────────────────────────────»
+  ┌┴───────┴┐  ┌────┐  │ ┌────┐   ┌────┐    ┌───────┐                 »
+1 ┤ Rz(π/2) ├──┤ √X ├──■─┤ √X ├─■─┤ √X ├─■──┤ Rz(0) ├─────────────────»
+  └──┬────┬─┘┌─┴────┴┐   └────┘ │ ├────┤ │ ┌┴───────┴─┐┌────┐   ┌────┐»
+2 ───┤ √X ├──┤ Rz(π) ├──────────■─┤ √X ├─■─┤ Rz(-π/2) ├┤ √X ├─■─┤ √X ├»
+     └────┘  └───────┘            └────┘   └──────────┘└────┘ │ └────┘»
+3 ────────────────────────────────────────────────────────────■───────»
+                                                                      »
+«                                                                         »
+«0 ─────────────────────────────────────────────────────────────────────■─»
+«                                                ┌────┐          ┌────┐ │ »
+«1 ──────────────────────────────────────────■───┤ √X ├────────■─┤ √X ├─■─»
+«  ┌─────────────┐┌────┐   ┌──────────┐┌───┐ │ ┌─┴────┴┐┌────┐ │ ├────┤   »
+«2 ┤ Rz(-2.3416) ├┤ √X ├─■─┤ Rz(-π/2) ├┤ X ├─■─┤ Rz(π) ├┤ √X ├─■─┤ √X ├───»
+«  └─────────────┘└────┘ │ └──────────┘└───┘   └───────┘└────┘   └────┘   »
+«3 ──────────────────────■────────────────────────────────────────────────»
+«                                                                         »
+«                               
+«0 ─────────────────────────────
+«  ┌─────────┐┌────┐┌──────────┐
+«1 ┤ Rz(π/2) ├┤ √X ├┤ Rz(-π/2) ├
+«  └─────────┘└────┘└──────────┘
+«2 ─────────────────────────────
+«                               
+«3 ─────────────────────────────
+«                               
+```
 
 ### 3. Debug parameterized circuits
 
@@ -57,7 +101,11 @@ python parameterized_block.py
 
 Expected output:
 
-<!-- live-output: parameterized_block.py -->
+```text
+['theta']
+0.37 True
+1.91 True
+```
 
 ## Run the unit tests
 

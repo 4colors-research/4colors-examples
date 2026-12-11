@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build a model with a controlled degree
 
 Builds a ring of 100 variables, each joined to its 16 nearest neighbors, and asks the service for a 1 s search. It prints the coupling count, the job status, the energy and the same energy recomputed from the returned answer.
@@ -25,7 +27,13 @@ python ring_degree.py
 
 Expected output:
 
-<!-- live-output: ring_degree.py -->
+```text
+800
+finished
+-268
+100
+-268.0
+```
 
 ### 2. A dense model where the density is real
 
@@ -37,7 +45,11 @@ python mimo_detection.py
 
 Expected output:
 
-<!-- live-output: mimo_detection.py -->
+```text
+120
+0
+True
+```
 
 ### 3. Tell real density from encoding density
 
@@ -49,7 +61,16 @@ python penalty_vs_exact_rows.py
 
 Expected output:
 
-<!-- live-output: penalty_vs_exact_rows.py -->
+```text
+penalty 30
+penalty 7
+True
+7
+exact rows 18
+exact rows 7
+True
+7
+```
 
 ### 4. Change the representation, then score on the original
 
@@ -61,7 +82,11 @@ python rounding_check.py
 
 Expected output:
 
-<!-- live-output: rounding_check.py -->
+```text
+[(1, 0)]
+[(1, 0)]
+[(1, 0), (1, 1)]
+```
 
 ## Run the unit tests
 

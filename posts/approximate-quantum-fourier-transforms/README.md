@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. Build, bound and compile a truncated QFT
 
 Builds the exact 16-qubit QFT and one that keeps controlled phases up to qubit distance 4, prints the error bound and the smallest overlap with the exact QFT on two random input states, then compiles both for the same target with a 10 s budget each. It prints the two-qubit count the service reports, the same count recounted on your machine, and each verification label.
@@ -25,7 +27,16 @@ python truncated_qft.py
 
 Expected output:
 
-<!-- live-output: truncated_qft.py -->
+```text
+1.9635912822928634
+0.9732655708613275
+exact 356
+exact 356
+exact pending
+truncated 179
+truncated 179
+truncated pending
+```
 
 ### 2. Compare truncation with the compiler's approximation
 
@@ -37,7 +48,14 @@ python compiler_approximation.py
 
 Expected output:
 
-<!-- live-output: compiler_approximation.py -->
+```text
+0.0 74
+0.0 verified None
+0.0 the equivalence check proved the output equivalent to the input
+0.01 74
+0.01 verified None
+0.01 the equivalence check proved the output equivalent to the input
+```
 
 ## Run the unit tests
 

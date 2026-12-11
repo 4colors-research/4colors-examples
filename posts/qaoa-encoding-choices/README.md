@@ -15,6 +15,8 @@ export FOURCOLORS_API_KEY=...        # the key from your account page
 
 ## Run it
 
+Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answers from the service (solutions, objective values, compiled gate counts, timings) can vary from run to run; the checks the scripts print (valid, feasible, True) should not.
+
 ### 1. The starting distribution of each encoding
 
 Enumerates every pattern for two nodes joined by one edge under the one-hot penalty, one-hot XY and binary encodings, before any training, and prints the fraction of valid samples and the expected cut as exact fractions. It makes no 4colors call.
@@ -25,7 +27,11 @@ python starting_distribution.py
 
 Expected output:
 
-<!-- live-output: starting_distribution.py -->
+```text
+penalty 9/64 3/32
+XY 1 2/3
+binary 1 5/8
+```
 
 ### 2. Build each encoding as a circuit
 
@@ -37,7 +43,21 @@ python encodings.py
 
 Expected output:
 
-<!-- live-output: encodings.py -->
+```text
+4 4
+12
+2
+72
+pending
+12
+2
+134
+pending
+8
+4
+250
+pending
+```
 
 ### 3. More angles, same rotations
 
@@ -49,7 +69,16 @@ python multi_angle.py
 
 Expected output:
 
-<!-- live-output: multi_angle.py -->
+```text
+False
+2
+10
+pending
+True
+8
+10
+pending
+```
 
 ## Run the unit tests
 
