@@ -28,7 +28,7 @@ def install(monkeypatch, canned, edit):
 
 
 def fixed_fields(k, res):
-    res.metrics.update(two_qubit_gates=[2, 3, 12][k - 1], depth=9)
+    res.metrics.update(two_qubit_gates=[2, 3, 6][k - 1], depth=9)
     res.mapping = {"initial_layout": [5, 6, 7, 8], "final_layout": [5, 6, 7, 8]}
 
 
@@ -43,8 +43,9 @@ def test_compile_and_mirror_end_to_end(canned, monkeypatch, capsys):
     qiskit_s, qiskit_cz = float(out[6]), int(out[7])
     assert qiskit_s > 0 and qiskit_cz >= 2
     assert out[8:10] == ["3", "0.0"]
-    # step 4: the mirror test
-    assert out[10:] == ["12", "unverified"]
+    # step 4: the forward circuit's reported count, then the mirror built locally from it: the inverse is appended
+    # after compiling, so the mirror keeps every entangling gate (6 CX forward, 12 in the mirror)
+    assert out[10:] == ["6", "12"]
     budgets = [c["time_budget_s"] for c in canned.calls]
     assert budgets[0] == 1 and budgets[2] == 1 and budgets[1] == max(1.0, qiskit_s)
     assert [c["n_qubits"] for c in canned.calls] == [4, 4, 4]

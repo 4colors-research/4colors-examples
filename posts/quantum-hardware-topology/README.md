@@ -82,6 +82,17 @@ True
 True
 ```
 
+### 3. Repeat the QAOA and QFT rows with three seeds
+
+One compile per entry is a single draw of a time-budgeted search. `repeat_seeds.py` compiles the QAOA and QFT
+circuits on all five graphs with seeds 1, 2 and 3 (30 compiles of 10 s, at most 300 s billed), prints each count and
+depth, then the median and range per entry, and writes every compile to a JSON-lines file. The post's QAOA and QFT
+figures are the medians of such a run.
+
+```bash
+python repeat_seeds.py --out repeat_seeds.jsonl
+```
+
 ## Run the unit tests
 
 ```bash

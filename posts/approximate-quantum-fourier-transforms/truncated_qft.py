@@ -36,4 +36,5 @@ for name, circuit in (("exact", exact), ("truncated", truncated)):
     compiled = res.to_qiskit()
     print(name, res.metrics["two_qubit_gates"])  # native two-qubit gates after compiling
     print(name, sum(i.operation.num_qubits == 2 for i in compiled.data))  # the same count, recounted locally
-    print(name, res.verification.label)          # what was checked against the circuit you sent
+    check = res.wait_verification(timeout=300)   # the label reads pending until the background check ends
+    print(name, check.label)                     # what was checked against the circuit you sent

@@ -27,7 +27,7 @@ point = {gammas[0]: 0.4, gammas[1]: 0.7, betas[0]: 0.3, betas[1]: 0.1}
 bound = native.assign_parameters({p: point[p] for p in native.parameters})
 recount = sum(1 for inst in bound.data if inst.operation.num_qubits == 2 and inst.operation.name != "barrier")
 
-print(symbolic.parameters)                  # the names kept for binding, in your order
+print(symbolic.parameters)                  # the names kept for binding, sorted by name as in circuit.parameters
 print(symbolic.metrics["two_qubit_gates"])  # two-qubit gates, the same at every binding
 print(recount)                              # your own count on the bound circuit: should match
 print(len(bound.parameters))                # 0: every parameter received a value

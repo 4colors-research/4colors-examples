@@ -57,6 +57,8 @@ print(ours.metrics["two_qubit_gates"])  # 4colors at the same time: two-qubit ga
 print(ours.billed_s)                    # seconds billed for our compile
 
 # --- post block 4 ---
+from qiskit import ClassicalRegister
+
 forward = QuantumCircuit(4)
 for layer in range(2):
     for q in range(4):
@@ -64,11 +66,15 @@ for layer in range(2):
     for q in range(3):
         forward.cx(q, q + 1)
 
-mirror = forward.compose(forward.inverse())
-mirror.measure_all()  # success: every bit reads 0
-res = compiler.compile(mirror, target, time_budget_s=1)
+res = compiler.compile(forward, target, time_budget_s=1)  # compile the forward circuit only
 if res.circuit is None:
     raise RuntimeError(f"no compiled circuit ({res.reason})")
 
-print(res.metrics["two_qubit_gates"])  # native two-qubit gates in the mirror test
-print(res.verification.label)          # what has been checked about the answer
+compiled = res.to_qiskit()
+mirror = compiled.compose(compiled.inverse())  # the exact inverse, appended after compiling
+used = sorted({mirror.find_bit(q).index for inst in mirror.data for q in inst.qubits})
+mirror.add_register(ClassicalRegister(len(used), "m"))
+mirror.measure(used, mirror.cregs[-1])  # success: every measured bit reads 0
+
+print(res.metrics["two_qubit_gates"])  # native two-qubit gates in the forward circuit
+print(sum(inst.operation.num_qubits == 2 for inst in mirror.data))  # in the mirror test: twice as many

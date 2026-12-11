@@ -2,7 +2,7 @@
 
 **Read the post:** [How to measure whether a quantum circuit returns useful answers](https://4colors-research.com/explore/measuring-quantum-output-quality/?utm_source=github&utm_medium=examples&utm_campaign=measuring-quantum-output-quality&utm_content=readme-top) · **Docs:** [4colors Quantum Compiler](https://docs.4colors-research.com/compiler/?utm_source=github&utm_medium=examples&utm_campaign=measuring-quantum-output-quality&utm_content=readme-top)
 
-On IBM Kingston, a 48-qubit Bernstein-Vazirani circuit compiled by 4colors returned the right string more often than the Qiskit level 3 compile of the same circuit. The scripts here compile a small Bernstein-Vazirani circuit with a known answer, check the bit order on an ideal simulation, compile it with Qiskit and with 4colors in the same time, build and compile a mirror test, and score shot counts with a Wilson interval.
+On IBM Kingston, a 48-qubit Bernstein-Vazirani circuit compiled by 4colors returned the right string more often than the Qiskit level 3 compile of the same circuit. The scripts here compile a small Bernstein-Vazirani circuit with a known answer, check the bit order on an ideal simulation, compile it with Qiskit and with 4colors in the same time, build a mirror test from a compiled circuit and its inverse, and score shot counts with a Wilson interval.
 
 ## Setup
 
@@ -19,7 +19,7 @@ Outputs below are from one live run on 11 Dec 2026 with `fourcolors` 1.0.3. Answ
 
 ### 1. Compile, check the bit order, compile in the same time, build a mirror test
 
-Compiles a 3-bit Bernstein-Vazirani circuit hiding `110` with a 1 s budget and prints its two-qubit count, depth, initial layout and verification label. It then checks the bit order on an ideal local simulation, times a Qiskit level 3 compile for a 57-qubit heavy-hex stand-in device and gives the Compiler the same time (at least 1 s), and compiles a 4-qubit mirror circuit. The post shows this code as four blocks of one session (steps 1 to 4); they are kept in one script, in post order, each marked `# --- post block <k> ---`.
+Compiles a 3-bit Bernstein-Vazirani circuit hiding `110` with a 1 s budget and prints its two-qubit count, depth, initial layout and verification label. It then checks the bit order on an ideal local simulation, times a Qiskit level 3 compile for a 57-qubit heavy-hex stand-in device and gives the Compiler the same time (at least 1 s), and compiles a 4-qubit forward circuit, then appends its exact inverse locally to build a mirror test that keeps every entangling gate. The post shows this code as four blocks of one session (steps 1 to 4); they are kept in one script, in post order, each marked `# --- post block <k> ---`.
 
 ```bash
 python compile_and_mirror.py

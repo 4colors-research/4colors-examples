@@ -70,7 +70,7 @@ tests = [{gamma: [q, 2 * q], beta: [3 * q, q]},
          {gamma: [2 * q, 3 * q], beta: [q, 2 * q]},
          {gamma: [3 * q, q], beta: [2 * q, 3 * q]}]
 
-print(result.parameters)           # the parameter names, in your circuit's order
+print(result.parameters)           # the parameter names, sorted by name as in ansatz.parameters
 print(result.verification.label)   # unverified: wider than the service's check covers
 print(result.verification.reason)  # the size reason
 print([same_at(values) for values in tests])  # True where both circuits agree at those angles
