@@ -33,8 +33,8 @@ print(res.verification.label)                     # what has been checked about 
 
 # --- post block 2 ---
 from qiskit import transpile
-from qiskit.quantum_info import StabilizerState
 from qiskit.transpiler import CouplingMap
+from qiskit_aer import AerSimulator
 
 def working_couplers(target):
     """Couplers in the description that the calibration, if any, does not mark as failed."""
@@ -52,8 +52,11 @@ pairs = [frozenset(compiled.find_bit(q).index for q in inst.qubits)
 print(all(p in working for p in pairs))  # 1. legality: True when every two-qubit gate is on a working coupler
 
 ends = [res.mapping["final_layout"][i] for i in range(n - 1)]  # where each control ends
-readout = StabilizerState(compiled).probabilities_dict(ends)
-print(readout == {"".join(str(b) for b in reversed(secret)): 1.0})  # 2. correspondence: True when the controls read out the secret
+check = compiled.copy()
+for i, q in enumerate(ends):
+    check.save_probabilities([q], label=f"control {i}")  # [P(0), P(1)] on that wire
+probs = AerSimulator(method="matrix_product_state").run(check).result().data()
+print(all(probs[f"control {i}"][bit] > 1 - 1e-9 for i, bit in enumerate(secret)))  # 2. correspondence: True when the controls read out the secret
 
 print(len(pairs) == res.metrics["two_qubit_gates"])  # 3. recount: True when it matches the reported count
 

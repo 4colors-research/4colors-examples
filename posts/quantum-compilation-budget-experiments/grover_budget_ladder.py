@@ -53,7 +53,8 @@ working = couplers - failed  # the couplers the compile may use
 
 for budget in (1, 1.8, 10):
     for seed in (1, 2, 3, 42):
-        res = compiler.compile(flat, target, time_budget_s=budget, seed=seed)
+        res = compiler.compile(flat, target, time_budget_s=budget, seed=seed,
+                               output_format="qasm2")  # OpenQASM 2: Qiskit reads a long circuit fast
         if res.circuit is None:  # stopped before a first answer
             raise SystemExit(f"no circuit: {res.status}, {res.reason}")
         compiled = res.to_qiskit()

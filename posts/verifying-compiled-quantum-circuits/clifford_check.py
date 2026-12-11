@@ -4,7 +4,7 @@
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
-from qiskit.quantum_info import Clifford, Pauli
+from qiskit.quantum_info import Clifford, Operator, Pauli, SparsePauliOp
 from fourcolors.quantum import compiler
 
 n, layers = 60, 2
@@ -40,14 +40,27 @@ def placed(pauli, layout):
     return Pauli((z, x, pauli.phase))
 
 
+def image(pauli, circuit):
+    """U P U† for the circuit's unitary U, followed gate by gate as a sum of Pauli terms. Exact for any gate, so
+    it also reads a compiled circuit that splits a Clifford operation into rotations that are not Clifford."""
+    op = SparsePauliOp(pauli)
+    for inst in circuit.data:
+        qubits = [circuit.find_bit(b).index for b in inst.qubits]
+        if not qubits or not (op.paulis.x | op.paulis.z)[:, qubits].any():
+            continue  # a global phase, or a gate where every term is the identity
+        g = SparsePauliOp.from_operator(Operator(inst.operation))
+        op = op.compose(g, qargs=qubits).compose(g.adjoint(), qargs=qubits, front=True).simplify()
+    return op
+
+
 def same_at(values):
     ours = Clifford(ansatz.assign_parameters(values))
-    theirs = Clifford(compiled.assign_parameters(values))
+    theirs = compiled.assign_parameters(values)
     for i in range(n):
         for kind in "XZ":
             want = pauli_on(kind, i).evolve(ours, frame="s")
-            got = pauli_on(kind, start[i]).evolve(theirs, frame="s")
-            if got != placed(want, end):
+            got = image(pauli_on(kind, start[i]), theirs)
+            if not got.equiv(SparsePauliOp(placed(want, end))):
                 return False
     return True
 

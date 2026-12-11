@@ -32,8 +32,8 @@ Expected output:
 ### 2. Test whether the old circuit still runs
 
 Reads `ring-compile.json` (run `compile_ring.py` first), marks one coupler the saved circuit uses as unavailable in
-a calibration that lists every coupler, and recompiles with it for 1 s. It checks both circuits against the working
-couplers with Qiskit and prints the new count and layout; a refused compile exits with its code.
+a calibration that lists every qubit and every coupler, and recompiles with it for 1 s. It checks both circuits
+against the working couplers with Qiskit and prints the new count and layout; a refused compile exits with its code.
 
 ```bash
 python recompile_failed_coupler.py

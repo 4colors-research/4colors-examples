@@ -21,6 +21,7 @@ couplers = record["target"]["couplers"]
 failed = min(couplers_used(record["compiled"]), key=sorted)  # a coupler the saved circuit uses
 working = {frozenset(c) for c in couplers} - {failed}
 calibration = {"format_version": 1, "source": "coupler failure example",
+               "qubits": [{"qubit": q} for q in range(record["target"]["n_qubits"])],  # every qubit still works
                "couplers": [{"qubits": c, "available": frozenset(c) in working} for c in couplers]}
 
 try:

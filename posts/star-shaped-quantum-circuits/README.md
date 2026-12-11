@@ -9,7 +9,7 @@ A Bernstein-Vazirani oracle is a star: every control acts on one shared target, 
 Start a free trial at [account.4colors-research.com](https://account.4colors-research.com/account/?utm_source=github&utm_medium=examples&utm_campaign=star-shaped-quantum-circuits&utm_content=readme-setup) and copy your key, then:
 
 ```bash
-pip install "fourcolors[qiskit]"
+pip install "fourcolors[qiskit]" qiskit-aer
 export FOURCOLORS_API_KEY=...        # the key from your account page
 ```
 
