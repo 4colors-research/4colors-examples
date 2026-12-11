@@ -23,20 +23,27 @@ for (i, j), w in edges.items():  # -cut = sum w_ij (2 x_i x_j - x_i - x_j)
     degree[j] += abs(w)
 
 row_arm = fourcolors.qubo.to_model(Q, linear)
-row_arm.add_constraint({i: 1 for i in range(n)}, lo=half, hi=half)  # exactly half on each side
+# exactly half on each side
+row_arm.add_constraint({i: 1 for i in range(n)}, lo=half, hi=half)
 
-P = max(degree) + 1  # P (sum x_i - n/2)^2, expanded: 2P on every pair, P (1 - n) on every x_i, P (n/2)^2 offset
+# P (sum x_i - n/2)^2, expanded: 2P on every pair, P (1 - n) on every x_i, P
+# (n/2)^2 offset
+P = max(degree) + 1
 pairs = {(i, j): 2 * P for i in range(n) for j in range(i + 1, n)}
 for key, value in Q.items():
     pairs[key] = pairs.get(key, 0) + value  # (i, j) and (j, i) add up
-penalty_arm = fourcolors.qubo.to_model(pairs, [a + P * (1 - n) for a in linear], offset=P * half * half)
+penalty_arm = fourcolors.qubo.to_model(
+    pairs, [a + P * (1 - n) for a in linear], offset=P * half * half
+)
 
 for name, model in (("exact row", row_arm), ("penalty", penalty_arm)):
     for seed in (1, 2, 3):
         result = fourcolors.qubo.solve(model, time_limit_s=1, seed=seed)
         if result.solution is None:
-            print(name, seed, result.reason)  # no answer: an error, not a score
+            # no answer: an error, not a score
+            print(name, seed, result.reason)
             continue
         x = result.solution
         cut = sum(w for (i, j), w in edges.items() if x[i] != x[j])
-        print(name, seed, cut, sum(x) == half)  # arm, seed, cut from the bits, balanced
+        # arm, seed, cut from the bits, balanced
+        print(name, seed, cut, sum(x) == half)

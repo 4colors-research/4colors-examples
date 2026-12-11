@@ -29,16 +29,26 @@ for t in range(n):
 
 model = fourcolors.qubo.to_model(Q, [0] * (n * n), n=n * n)
 for i in range(n):
-    model.add_constraint({var(i, t): 1 for t in range(n)}, lo=1, hi=1)  # city i appears once
+    # city i appears once
+    model.add_constraint({var(i, t): 1 for t in range(n)}, lo=1, hi=1)
 for t in range(n):
-    model.add_constraint({var(i, t): 1 for i in range(n)}, lo=1, hi=1)  # position t holds one city
+    # position t holds one city
+    model.add_constraint({var(i, t): 1 for i in range(n)}, lo=1, hi=1)
 
 result = fourcolors.qubo.solve(model, time_limit_s=1)
-if result.solution is None:  # reason["code"] is "no_feasible_found": not a proof that none exists
+# reason["code"] is "no_feasible_found": not a proof that none exists
+if result.solution is None:
     raise RuntimeError(result.reason)
-tour = [next(i for i in range(n) if result.solution[var(i, t)]) for t in range(n)]
+tour = [
+    next(i for i in range(n) if result.solution[var(i, t)])
+    for t in range(n)
+]
 
-print(result.constraints)                    # the service's check: every row met
-print(sorted(tour) == list(range(n)), tour)  # True: each city once; the city at each position
-print(length(tour), result.objective)        # tour length recomputed, closing arc included; the same as energy
-print(min(length([0, *p]) for p in itertools.permutations(range(1, n))))  # shortest tour, by enumeration
+# the service's check: every row met
+print(result.constraints)
+# True: each city once; the city at each position
+print(sorted(tour) == list(range(n)), tour)
+# tour length recomputed, closing arc included; the same as energy
+print(length(tour), result.objective)
+# shortest tour, by enumeration
+print(min(length([0, *p]) for p in itertools.permutations(range(1, n))))

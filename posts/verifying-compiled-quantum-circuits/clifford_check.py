@@ -47,9 +47,14 @@ def image(pauli, circuit):
     for inst in circuit.data:
         qubits = [circuit.find_bit(b).index for b in inst.qubits]
         if not qubits or not (op.paulis.x | op.paulis.z)[:, qubits].any():
-            continue  # a global phase, or a gate where every term is the identity
+            # a global phase, or a gate where every term is the identity
+            continue
         g = SparsePauliOp.from_operator(Operator(inst.operation))
-        op = op.compose(g, qargs=qubits).compose(g.adjoint(), qargs=qubits, front=True).simplify()
+        op = (
+            op.compose(g, qargs=qubits)
+            .compose(g.adjoint(), qargs=qubits, front=True)
+            .simplify()
+        )
     return op
 
 
@@ -70,7 +75,10 @@ tests = [{gamma: [q, 2 * q], beta: [3 * q, q]},
          {gamma: [2 * q, 3 * q], beta: [q, 2 * q]},
          {gamma: [3 * q, q], beta: [2 * q, 3 * q]}]
 
-print(result.parameters)           # the parameter names, sorted by name as in ansatz.parameters
-print(result.verification.label)   # unverified: wider than the service's check covers
+# the parameter names, sorted by name as in ansatz.parameters
+print(result.parameters)
+# unverified: wider than the service's check covers
+print(result.verification.label)
 print(result.verification.reason)  # the size reason
-print([same_at(values) for values in tests])  # True where both circuits agree at those angles
+# True where both circuits agree at those angles
+print([same_at(values) for values in tests])

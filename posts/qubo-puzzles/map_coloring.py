@@ -19,9 +19,16 @@ states = sorted({state for edge in edges for state in edge})
 
 
 def color_map(k, forbidden):
-    var = {(s, c): i * k + c for i, s in enumerate(states) for c in range(k)}
-    clashes = {} if forbidden else {(var[u, c], var[v, c]): 1 for u, v in edges for c in range(k)}
-    model = fourcolors.qubo.to_model(clashes, [0] * len(var), n=len(var))  # costly form: clashes in the objective
+    var = {
+        (s, c): i * k + c for i, s in enumerate(states) for c in range(k)
+    }
+    clashes = (
+        {}
+        if forbidden
+        else {(var[u, c], var[v, c]): 1 for u, v in edges for c in range(k)}
+    )
+    # costly form: clashes in the objective
+    model = fourcolors.qubo.to_model(clashes, [0] * len(var), n=len(var))
     for s in states:  # exactly one color per state
         model.add_constraint({var[s, c]: 1 for c in range(k)}, lo=1, hi=1)
     if forbidden:  # neighbors never share a color
@@ -31,12 +38,18 @@ def color_map(k, forbidden):
     result = fourcolors.qubo.solve(model, time_limit_s=5)
     if result.solution is None:
         return result.status, result.reason["code"]
-    picked = {s: [c for c in range(k) if result.solution[var[s, c]] == 1] for s in states}
+    picked = {
+        s: [c for c in range(k) if result.solution[var[s, c]] == 1]
+        for s in states
+    }
     if any(len(colors) != 1 for colors in picked.values()):
         return result.status, "invalid: a state without exactly one color"
-    return result.status, sum(picked[u] == picked[v] for u, v in edges)  # clashes, counted on the map
+    # clashes, counted on the map
+    return result.status, sum(picked[u] == picked[v] for u, v in edges)
 
 
 print(color_map(4, forbidden=True))   # ('finished', 0): a proper coloring
-print(color_map(3, forbidden=False))  # ('finished', fewest clashing borders found); the exact minimum is 2
-print(color_map(3, forbidden=True))   # ('finished', 'no_feasible_found'): no proper coloring found
+# ('finished', fewest clashing borders found); the exact minimum is 2
+print(color_map(3, forbidden=False))
+# ('finished', 'no_feasible_found'): no proper coloring found
+print(color_map(3, forbidden=True))

@@ -9,7 +9,8 @@ def one_hot(bits):
     return bits.index(1) if sum(bits) == 1 else None
 
 
-penalty = [one_hot(list(b)) for b in product((0, 1), repeat=3)]  # all 8 patterns
+# all 8 patterns
+penalty = [one_hot(list(b)) for b in product((0, 1), repeat=3)]
 xy = [0, 1, 2]  # the ideal single-excitation state: one color each
 binary = [min(k, 2) for k in range(4)]  # four patterns, three colors
 

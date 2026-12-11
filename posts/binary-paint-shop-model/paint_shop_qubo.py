@@ -6,9 +6,12 @@ import itertools
 import fourcolors
 
 
-def paint_model(sequence):  # x[car] is the color of the car's first occurrence; the second gets 1 - x[car]
+# x[car] is the color of the car's first occurrence; the second gets 1 -
+# x[car]
+def paint_model(sequence):
     index = {car: i for i, car in enumerate(dict.fromkeys(sequence))}
-    seen, occurrence = set(), []  # (variable, is_second_occurrence) per position
+    # (variable, is_second_occurrence) per position
+    seen, occurrence = set(), []
     for car in sequence:
         occurrence.append((index[car], car in seen))
         seen.add(car)
@@ -16,7 +19,8 @@ def paint_model(sequence):  # x[car] is the color of the car's first occurrence;
     for (a, second_a), (b, second_b) in zip(occurrence, occurrence[1:]):
         sa, ca = (-1, 1) if second_a else (1, 0)  # color = sa * x[a] + ca
         sb, cb = (-1, 1) if second_b else (1, 0)
-        offset += ca + cb - 2 * ca * cb  # a change between colors p and q is p + q - 2pq
+        # a change between colors p and q is p + q - 2pq
+        offset += ca + cb - 2 * ca * cb
         linear[a] += sa - 2 * sa * cb
         linear[b] += sb - 2 * sb * ca
         if a == b:
@@ -41,33 +45,46 @@ counts = {}
 for x in itertools.product([0, 1], repeat=len(linear)):
     paint = "".join(map(str, paint_colors(x, occurrence)))
     counts[paint] = count_changes(paint)
-    assert model.energy(x) == counts[paint]  # the energy equals the direct count, for every assignment
+    # the energy equals the direct count, for every assignment
+    assert model.energy(x) == counts[paint]
 best = min(counts.values())
-print(best)                                             # 2: the fewest color changes
-print(sorted(p for p, c in counts.items() if c == best))  # the optimal color sequences, 001110 among them
+# 2: the fewest color changes
+print(best)
+# the optimal color sequences, 001110 among them
+print(sorted(p for p, c in counts.items() if c == best))
 
 # --- post block 2 ---
 import numpy as np
 import fourcolors
 
 rng = np.random.default_rng(1)
-sequence = [int(car) for car in rng.permutation(np.repeat(np.arange(100), 2))]  # 100 cars, each twice
+# 100 cars, each twice
+sequence = [
+    int(car) for car in rng.permutation(np.repeat(np.arange(100), 2))
+]
 Q, linear, offset, occurrence = paint_model(sequence)
 
-result = fourcolors.qubo.solve(Q, linear=linear, offset=offset, time_limit_s=1, seed=1)
-if result.solution is None:  # no answer: read the status and reason before decoding
+result = fourcolors.qubo.solve(
+    Q, linear=linear, offset=offset, time_limit_s=1, seed=1
+)
+# no answer: read the status and reason before decoding
+if result.solution is None:
     raise RuntimeError(f"no solution: {result.status}, {result.reason}")
 paint = paint_colors(result.solution, occurrence)
 print(result.status)          # finished
-print(count_changes(paint))   # color changes, recounted from the decoded colors
-print(result.objective)       # the model's energy with its offset: the same number
-print(result.billed_s)        # execution time billed for this job, in seconds
+# color changes, recounted from the decoded colors
+print(count_changes(paint))
+# the model's energy with its offset: the same number
+print(result.objective)
+# execution time billed for this job, in seconds
+print(result.billed_s)
 
 # --- post block 3 ---
 import fourcolors
 
 
-def greedy(sequence):  # a first occurrence copies the previous color (0 at the start)
+# a first occurrence copies the previous color (0 at the start)
+def greedy(sequence):
     first, plan = {}, []
     for car in sequence:
         if car not in first:
@@ -79,12 +96,22 @@ def greedy(sequence):  # a first occurrence copies the previous color (0 at the 
 
 
 greedy_paint = greedy(sequence)
-for plan in (greedy_paint, paint):  # each car appears twice and gets both colors
+# each car appears twice and gets both colors
+for plan in (greedy_paint, paint):
     for car in set(sequence):
-        assert sorted(c for c, s in zip(plan, sequence) if s == car) == [0, 1]
-assert count_changes([1 - c for c in paint]) == count_changes(paint)  # swapping all colors keeps the count
-greedy_x = [greedy_paint[sequence.index(car)] for car in dict.fromkeys(sequence)]  # first-occurrence colors
+        assert sorted(c for c, s in zip(plan, sequence) if s == car) == [
+            0,
+            1,
+        ]
+# swapping all colors keeps the count
+assert count_changes([1 - c for c in paint]) == count_changes(paint)
+# first-occurrence colors
+greedy_x = [
+    greedy_paint[sequence.index(car)] for car in dict.fromkeys(sequence)
+]
 model = fourcolors.qubo.to_model(Q, linear, offset=offset, n=len(linear))
-assert model.energy(greedy_x) == count_changes(greedy_paint)  # the model scores greedy's plan the same way
-print(count_changes(greedy_paint))  # greedy's color changes on the same sequence
+# the model scores greedy's plan the same way
+assert model.energy(greedy_x) == count_changes(greedy_paint)
+# greedy's color changes on the same sequence
+print(count_changes(greedy_paint))
 print(count_changes(paint))         # the solver's color changes

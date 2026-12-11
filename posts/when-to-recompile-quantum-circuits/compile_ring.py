@@ -15,7 +15,12 @@ cx q[2], q[3];
 cx q[3], q[0];
 """
 ring = [[i, (i + 1) % 6] for i in range(6)]
-target = {"format_version": 2, "n_qubits": 6, "two_qubit_gate": "cz", "couplers": ring}
+target = {
+    "format_version": 2,
+    "n_qubits": 6,
+    "two_qubit_gate": "cz",
+    "couplers": ring,
+}
 
 res = compiler.compile(circuit, target, time_budget_s=1)
 if res.circuit is None:  # stopped before a first answer
@@ -27,4 +32,5 @@ with open("ring-compile.json", "w") as f:
     json.dump(record, f, indent=2)
 
 print(res.metrics["two_qubit_gates"])  # two-qubit gates on the intact ring
-print(res.mapping["initial_layout"])   # the physical qubit that holds each of your qubits at the start
+# the physical qubit that holds each of your qubits at the start
+print(res.mapping["initial_layout"])

@@ -15,11 +15,16 @@ for best in job.incumbents():
 
 result = job.stop()
 if result.solution is None:
-    raise RuntimeError("stopped before the first answer")  # nothing to check or use
+    # nothing to check or use
+    raise RuntimeError("stopped before the first answer")
 
 x = result.solution
-energy = sum(c * x[i] for i, c in enumerate(linear)) + sum(c * x[i] * x[j] for (i, j), c in Q.items())
-print(result.status)        # stopped, or finished if the job had already ended
+energy = sum(c * x[i] for i, c in enumerate(linear)) + sum(
+    c * x[i] * x[j] for (i, j), c in Q.items()
+)
+# stopped, or finished if the job had already ended
+print(result.status)
 print(result.objective)     # the best energy found
-print(energy == result.objective)  # True: the energy recomputed on your machine
+# True: the energy recomputed on your machine
+print(energy == result.objective)
 print(result.billed_s)      # seconds billed: only the time the job ran

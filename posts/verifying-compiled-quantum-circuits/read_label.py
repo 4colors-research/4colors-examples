@@ -15,13 +15,16 @@ circuit.compose(compute, inplace=True)
 circuit.rz(0.4, 7)
 circuit.compose(compute.inverse(), inplace=True)
 
-target = targets.design_lattice("heavy_hex_156_cz")  # a bundled 156-qubit design
+# a bundled 156-qubit design
+target = targets.design_lattice("heavy_hex_156_cz")
 result = compiler.compile(circuit, target, time_budget_s=1, verify="wait")
 if result.circuit is None:  # stopped before a first answer
     raise SystemExit(f"no circuit: {result.status}, {result.reason}")
 
 print(result.verification.label)        # what the independent check proved
-print(result.verification.reason)       # one sentence on why the label is what it is
+# one sentence on why the label is what it is
+print(result.verification.reason)
 print(result.mapping["initial_layout"]) # where each of your qubits starts
 print(result.mapping["final_layout"])   # where each of your qubits ends
-print(result.metrics["two_qubit_gates"])  # native two-qubit gates in the returned circuit
+# native two-qubit gates in the returned circuit
+print(result.metrics["two_qubit_gates"])

@@ -6,7 +6,8 @@ import fourcolors
 n = 5
 edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]
 
-model = fourcolors.qubo.to_model({}, [1] * n, sense="max", n=n)  # count the chosen vertices
+# count the chosen vertices
+model = fourcolors.qubo.to_model({}, [1] * n, sense="max", n=n)
 for i, j in edges:  # never both endpoints of an edge
     model.add_constraint({i: 1, j: 1}, hi=1)
 
@@ -15,7 +16,11 @@ if result.solution is None:
     raise RuntimeError(f"No solution: {result.status}, {result.reason}")
 chosen = [i for i, x in enumerate(result.solution) if x == 1]
 print(result.status)                                          # finished
-print(chosen)                                                 # the chosen vertices
-print(len(chosen))                                            # the size of the independent set
-print(all(not (i in chosen and j in chosen) for i, j in edges))  # True: no edge inside the set
-print(result.constraints)                                     # the service's check: feasible True, rows_violated 0
+# the chosen vertices
+print(chosen)
+# the size of the independent set
+print(len(chosen))
+# True: no edge inside the set
+print(all(not (i in chosen and j in chosen) for i, j in edges))
+# the service's check: feasible True, rows_violated 0
+print(result.constraints)

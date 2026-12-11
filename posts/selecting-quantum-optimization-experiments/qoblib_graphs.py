@@ -10,7 +10,8 @@ def read_graph(path):
         parts = line.split()
         if parts and parts[0] == "p":    # p edge <vertices> <edges>
             n = int(parts[2])
-        elif parts and parts[0] == "e":  # e <u> <v>, vertices numbered from 1
+        # e <u> <v>, vertices numbered from 1
+        elif parts and parts[0] == "e":
             edges.append((int(parts[1]) - 1, int(parts[2]) - 1))
     return n, edges
 
@@ -18,10 +19,16 @@ def read_graph(path):
 for name in ["gen200_p0-9_44", "brock400-1"]:
     n, edges = read_graph(f"{name}.gph")
     Q = {(i, j): 2 for i, j in edges}  # penalty 2 on each edge
-    result = fourcolors.qubo.solve(Q, time_limit_s=1, linear=[-1] * n)  # reward 1 per chosen vertex
+    # reward 1 per chosen vertex
+    result = fourcolors.qubo.solve(Q, time_limit_s=1, linear=[-1] * n)
     if result.solution is None:
-        raise RuntimeError(f"No solution for {name}: {result.status}, {result.reason}")
+        raise RuntimeError(
+            f"No solution for {name}: {result.status}, {result.reason}"
+        )
     chosen = {i for i, x in enumerate(result.solution) if x == 1}
-    print(name, n, len(edges))                                 # the graph, its vertices and edges
-    print(sum(i in chosen and j in chosen for i, j in edges))  # 0: no edge inside the set
-    print(len(chosen))                                         # the size of the independent set found
+    # the graph, its vertices and edges
+    print(name, n, len(edges))
+    # 0: no edge inside the set
+    print(sum(i in chosen and j in chosen for i, j in edges))
+    # the size of the independent set found
+    print(len(chosen))

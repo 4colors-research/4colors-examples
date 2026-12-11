@@ -14,6 +14,7 @@ except fourcolors.WaitTimeout:
     result = job.stop()  # deadline reached: stop and keep the best so far
 
 plan = previous_plan if result.solution is None else result.solution
-print(result.status)    # stopped if the deadline ended the job, finished if it ended first
+# stopped if the deadline ended the job, finished if it ended first
+print(result.status)
 print(plan)             # the plan your application uses
 print(result.billed_s)  # seconds billed: only the time the job ran

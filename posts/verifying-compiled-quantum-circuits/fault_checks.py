@@ -20,8 +20,10 @@ def qft(n, keep):
 def checks(a, b):
     u, v = Operator(a).data, Operator(b).data
     exact = Operator(a).equiv(Operator(b))  # equal up to a global phase
-    basis = np.allclose(abs(u) ** 2, abs(v) ** 2)  # same bit-string probabilities
-    overlap = abs(np.trace(u.conj().T @ v)) / len(u)  # normalized trace overlap
+    # same bit-string probabilities
+    basis = np.allclose(abs(u) ** 2, abs(v) ** 2)
+    # normalized trace overlap
+    overlap = abs(np.trace(u.conj().T @ v)) / len(u)
     return exact, basis, round(float(overlap), 4)
 
 
@@ -29,5 +31,7 @@ toffoli, relative_phase = QuantumCircuit(3), QuantumCircuit(3)
 toffoli.ccx(0, 1, 2)
 relative_phase.rccx(0, 1, 2)  # Qiskit's relative-phase Toffoli
 
-print(checks(toffoli, relative_phase))  # (False, True, 0.5): the basis test passes a wrong circuit
-print(checks(qft(5, 4), qft(5, 3)))      # (False, True, 0.9964): passes a 0.99 threshold
+# (False, True, 0.5): the basis test passes a wrong circuit
+print(checks(toffoli, relative_phase))
+# (False, True, 0.9964): passes a 0.99 threshold
+print(checks(qft(5, 4), qft(5, 3)))

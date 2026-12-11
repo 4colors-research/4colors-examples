@@ -22,6 +22,10 @@ if res.circuit is None:
 compiled = res.to_qiskit()
 
 print(res.parameters)  # the names to bind, in your circuit's order
-for value in (0.37, 1.91):  # generic angles, not 0 or a multiple of a quarter turn
+# generic angles, not 0 or a multiple of a quarter turn
+for value in (0.37, 1.91):
     ours = Operator.from_circuit(compiled.assign_parameters({theta: value}))
-    print(value, ours.equiv(Operator(block.assign_parameters({theta: value}))))  # True: same operation
+    # True: same operation
+    print(
+        value, ours.equiv(Operator(block.assign_parameters({theta: value})))
+    )

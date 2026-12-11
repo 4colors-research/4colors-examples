@@ -25,13 +25,20 @@ def qaoa_layer(multi_angle):
     return circuit
 
 
-target = targets.design_lattice("heavy_hex_156_cz")  # or targets.from_qiskit(backend)
+# or targets.from_qiskit(backend)
+target = targets.design_lattice("heavy_hex_156_cz")
 
 for multi_angle in (False, True):
-    res = compiler.compile(qaoa_layer(multi_angle), target, time_budget_s=10)
+    res = compiler.compile(
+        qaoa_layer(multi_angle), target, time_budget_s=10
+    )
     if res.circuit is None:  # stopped before a circuit was found
         raise RuntimeError(f"no compiled circuit ({res.reason})")
-    print(multi_angle)                        # False: standard QAOA, True: multi-angle
-    print(len(res.parameters))                # the angles the training loop must choose
-    print(res.metrics["two_qubit_gates"])     # native two-qubit gates on the target
-    print(res.verification.label)             # what has been checked about the answer
+    # False: standard QAOA, True: multi-angle
+    print(multi_angle)
+    # the angles the training loop must choose
+    print(len(res.parameters))
+    # native two-qubit gates on the target
+    print(res.metrics["two_qubit_gates"])
+    # what has been checked about the answer
+    print(res.verification.label)

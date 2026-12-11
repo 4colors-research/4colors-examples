@@ -22,12 +22,15 @@ for i in range(n):
         reference.rzz(gamma, i, j)
 for p in range(n // 2):
     reference.swap(p, n - 1 - p)
-print(Operator(network).equiv(Operator(reference)))  # True: same layer, reversed output
+# True: same layer, reversed output
+print(Operator(network).equiv(Operator(reference)))
 
 target = targets.design_lattice("heavy_hex_156_cz")
 res = compiler.compile(network, target, time_budget_s=10)
 if res.circuit is None:
     raise SystemExit(f"no circuit, status {res.status}")
-print(res.metrics["two_qubit_gates"])  # two-qubit gates, to compare with Example 1's network
-print(res.mapping["final_layout"])     # the physical qubit holding each of your qubits at the end
+# two-qubit gates, to compare with Example 1's network
+print(res.metrics["two_qubit_gates"])
+# the physical qubit holding each of your qubits at the end
+print(res.mapping["final_layout"])
 print(res.verification.label)          # what was checked about the answer

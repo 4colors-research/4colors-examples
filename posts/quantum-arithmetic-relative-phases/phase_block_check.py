@@ -24,4 +24,5 @@ start = Statevector.from_instruction(prep)
 for safe_action in (True, False):
     exact = start.evolve(block(CCXGate(), safe_action))
     relative = start.evolve(block(RCCXGate(), safe_action))
-    print(safe_action, round(abs(exact.inner(relative)), 6))  # 1 means equal up to a global phase
+    # 1 means equal up to a global phase
+    print(safe_action, round(abs(exact.inner(relative)), 6))

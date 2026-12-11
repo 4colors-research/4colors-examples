@@ -22,24 +22,37 @@ for qubit, bit in enumerate(reversed(secret)):
 circuit.h(range(n))
 circuit.measure(range(n), range(n))
 
-backend = QiskitRuntimeService().least_busy(operational=True, simulator=False)
+backend = QiskitRuntimeService().least_busy(
+    operational=True, simulator=False
+)
 
 start = time.perf_counter()
-qiskit_circuit = transpile(circuit, backend, optimization_level=3, seed_transpiler=1)
+qiskit_circuit = transpile(
+    circuit, backend, optimization_level=3, seed_transpiler=1
+)
 qiskit_s = time.perf_counter() - start
 
-target = targets.from_qiskit(backend)  # the device description and today's calibration
-budget_s = max(qiskit_s, 1.0)          # the Python package accepts budgets from 1 s
+# the device description and today's calibration
+target = targets.from_qiskit(backend)
+# the Python package accepts budgets from 1 s
+budget_s = max(qiskit_s, 1.0)
 res = compiler.compile(circuit, target, time_budget_s=budget_s)
-if res.circuit is None:                # a stopped job can end without a circuit
+if res.circuit is None:  # a stopped job can end without a circuit
     raise SystemExit(f"no circuit: {res.status} {res.reason}")
 
-print(round(qiskit_s, 2))                    # Qiskit level 3 compile time, in seconds
-print(budget_s)                              # the budget given to the Compiler, in seconds
-print(sum(inst.operation.num_qubits == 2 and inst.operation.name != "barrier"
-          for inst in qiskit_circuit.data))   # two-qubit gates in Qiskit's circuit
-print(res.metrics["two_qubit_gates"])        # two-qubit gates in the Compiler's circuit
-print(res.verification.label)                # what has been checked about the Compiler's circuit
+print(round(qiskit_s, 2))  # Qiskit level 3 compile time, in seconds
+print(budget_s)            # the budget given to the Compiler, in seconds
+print(
+    sum(
+        inst.operation.num_qubits == 2 and inst.operation.name != "barrier"
+        # two-qubit gates in Qiskit's circuit
+        for inst in qiskit_circuit.data
+    )
+)
+# two-qubit gates in the Compiler's circuit
+print(res.metrics["two_qubit_gates"])
+# what has been checked about the Compiler's circuit
+print(res.verification.label)
 
 # --- post block 2 ---
 import math
@@ -54,12 +67,15 @@ def z(k1, n1, k2, n2):  # difference of two rates, in standard errors
 sampler = SamplerV2(mode=backend)
 sampler.options.dynamical_decoupling.enable = True
 ours = res.to_qiskit()
-job = sampler.run([qiskit_circuit, ours, qiskit_circuit, ours], shots=2000)  # each circuit twice
+# each circuit twice
+job = sampler.run([qiskit_circuit, ours, qiskit_circuit, ours], shots=2000)
 k = [pub.join_data().get_counts().get(secret, 0) for pub in job.result()]
 
-print((k[0] + k[2]) / 4000, (k[1] + k[3]) / 4000)  # share of shots that read the hidden string: Qiskit, 4colors
+# share of shots that read the hidden string: Qiskit, 4colors
+print((k[0] + k[2]) / 4000, (k[1] + k[3]) / 4000)
 print(z(k[0] + k[2], 4000, k[1] + k[3], 4000))      # a win needs 3 or more
-print(abs(z(k[0], 2000, k[2], 2000)), abs(z(k[1], 2000, k[3], 2000)))  # agreement between the two runs of each circuit: each at most 2
+# agreement between the two runs of each circuit: each at most 2
+print(abs(z(k[0], 2000, k[2], 2000)), abs(z(k[1], 2000, k[3], 2000)))
 
 # --- post block 3 ---
 import numpy as np
@@ -69,26 +85,39 @@ from qiskit.circuit.library import zz_feature_map
 from qiskit.transpiler import PassManager
 from qiskit.transpiler.passes import BasisTranslator
 
-x = np.random.default_rng(16).uniform(0, np.pi, 16)  # one data point with 16 features
+# one data point with 16 features
+x = np.random.default_rng(16).uniform(0, np.pi, 16)
 fm = zz_feature_map(16).assign_parameters(x)
 
 start = time.perf_counter()
 fm_qiskit = transpile(fm, backend, optimization_level=3, seed_transpiler=1)
-fm_res = compiler.compile(fm, target, time_budget_s=max(time.perf_counter() - start, 1.0))
+fm_res = compiler.compile(
+    fm, target, time_budget_s=max(time.perf_counter() - start, 1.0)
+)
 if fm_res.circuit is None:
     raise SystemExit(f"no circuit: {fm_res.status} {fm_res.reason}")
 
-to_native = PassManager([BasisTranslator(SessionEquivalenceLibrary, None, target=backend.target)])
+to_native = PassManager(
+    [
+        BasisTranslator(
+            SessionEquivalenceLibrary, None, target=backend.target
+        )
+    ]
+)
 
-def mirror(compiled):  # the circuit, then its exact inverse, measured on the qubits it uses
+# the circuit, then its exact inverse, measured on the qubits it uses
+def mirror(compiled):
     m = to_native.run(compiled.compose(compiled.inverse()))
-    used = sorted({m.find_bit(q).index for inst in m.data for q in inst.qubits})
+    used = sorted(
+        {m.find_bit(q).index for inst in m.data for q in inst.qubits}
+    )
     m.add_register(ClassicalRegister(len(used), "m"))
     m.measure(used, m.cregs[-1])
     return m, "0" * len(used)
 
 pubs = [mirror(fm_qiskit), mirror(fm_res.to_qiskit())]
-job = sampler.run([c for c, _ in pubs] * 2, shots=2000)  # Qiskit, 4colors, Qiskit, 4colors
+# Qiskit, 4colors, Qiskit, 4colors
+job = sampler.run([c for c, _ in pubs] * 2, shots=2000)
 counts = [pub.join_data().get_counts() for pub in job.result()]
 k_q = sum(counts[i].get(pubs[0][1], 0) for i in (0, 2))
 k_o = sum(counts[i].get(pubs[1][1], 0) for i in (1, 3))

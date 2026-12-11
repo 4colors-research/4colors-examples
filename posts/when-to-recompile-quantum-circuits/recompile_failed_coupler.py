@@ -18,20 +18,37 @@ with open("ring-compile.json") as f:
     record = json.load(f)
 
 couplers = record["target"]["couplers"]
-failed = min(couplers_used(record["compiled"]), key=sorted)  # a coupler the saved circuit uses
+# a coupler the saved circuit uses
+failed = min(couplers_used(record["compiled"]), key=sorted)
 working = {frozenset(c) for c in couplers} - {failed}
-calibration = {"format_version": 1, "source": "coupler failure example",
-               "qubits": [{"qubit": q} for q in range(record["target"]["n_qubits"])],  # every qubit still works
-               "couplers": [{"qubits": c, "available": frozenset(c) in working} for c in couplers]}
+calibration = {
+    "format_version": 1,
+    "source": "coupler failure example",
+    # every qubit still works
+    "qubits": [{"qubit": q} for q in range(record["target"]["n_qubits"])],
+    "couplers": [
+        {"qubits": c, "available": frozenset(c) in working}
+        for c in couplers
+    ],
+}
 
 try:
-    new = compiler.compile(record["input"], record["target"], time_budget_s=1, calibration=calibration)
+    new = compiler.compile(
+        record["input"],
+        record["target"],
+        time_budget_s=1,
+        calibration=calibration,
+    )
 except fourcolors.JobFailed as err:  # for example does_not_fit_target
     raise SystemExit(f"refused: {err.code}")
 if new.circuit is None:  # stopped before a first answer
     raise SystemExit(f"no circuit: {new.status}, {new.reason}")
 
-print(couplers_used(record["compiled"]) <= working)  # False: the saved circuit needs the failed coupler
-print(couplers_used(new.circuit) <= working)         # True: the new circuit uses working couplers only
-print(new.metrics["two_qubit_gates"])                # two-qubit gates on the ring with a failed coupler
-print(new.mapping["initial_layout"])                 # where each of your qubits starts now
+# False: the saved circuit needs the failed coupler
+print(couplers_used(record["compiled"]) <= working)
+# True: the new circuit uses working couplers only
+print(couplers_used(new.circuit) <= working)
+# two-qubit gates on the ring with a failed coupler
+print(new.metrics["two_qubit_gates"])
+# where each of your qubits starts now
+print(new.mapping["initial_layout"])

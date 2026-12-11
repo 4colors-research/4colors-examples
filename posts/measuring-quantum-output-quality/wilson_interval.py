@@ -9,7 +9,9 @@ def wilson(k, shots, z=1.96):
     p = k / shots
     center = p + z * z / (2 * shots)
     half = z * sqrt(p * (1 - p) / shots + z * z / (4 * shots * shots))
-    return (center - half) / (1 + z * z / shots), (center + half) / (1 + z * z / shots)
+    return (center - half) / (1 + z * z / shots), (center + half) / (
+        1 + z * z / shots
+    )
 
 
 for name, k in [("4colors", 571), ("Qiskit level 3", 182)]:
